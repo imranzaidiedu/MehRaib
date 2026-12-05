@@ -65,14 +65,60 @@ export function RoyalDefs() {
           <stop offset="0.5" stopColor="#ffd27a" />
           <stop offset="1" stopColor="#d98b3a" />
         </radialGradient>
-        <radialGradient id="mr-sun" cx="50%" cy="60%" r="55%">
-          <stop offset="0" stopColor="#fff3d4" stopOpacity="1" />
-          <stop offset="0.55" stopColor="#f6d9c9" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#f6d9c9" stopOpacity="0" />
+        <linearGradient id="mr-taj-marble" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fffefb" />
+          <stop offset="0.6" stopColor="#fbf5ea" />
+          <stop offset="1" stopColor="#efe4d1" />
+        </linearGradient>
+        <linearGradient id="mr-taj-side" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#efe4d2" />
+          <stop offset="1" stopColor="#e4d6bf" />
+        </linearGradient>
+        <linearGradient id="mr-taj-cyl" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#f6eee0" />
+          <stop offset="0.35" stopColor="#fffefb" />
+          <stop offset="0.75" stopColor="#f1e6d4" />
+          <stop offset="1" stopColor="#ddccb0" />
+        </linearGradient>
+        <radialGradient id="mr-taj-dome" cx="34%" cy="34%" r="75%">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.45" stopColor="#fbf4e8" />
+          <stop offset="0.8" stopColor="#ead9bd" />
+          <stop offset="1" stopColor="#d9c3a0" />
         </radialGradient>
-        <linearGradient id="mr-pool" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#efe3cc" />
-          <stop offset="1" stopColor="#f8f0e3" />
+        <linearGradient id="mr-taj-niche" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#e3d2b6" />
+          <stop offset="1" stopColor="#f3e9d8" />
+        </linearGradient>
+        <linearGradient id="mr-taj-deep" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#cdb58d" />
+          <stop offset="1" stopColor="#e9dbc2" />
+        </linearGradient>
+        <radialGradient id="mr-taj-sky" cx="50%" cy="58%" r="55%">
+          <stop offset="0" stopColor="#fff2d6" stopOpacity="1" />
+          <stop offset="0.45" stopColor="#fbdccf" stopOpacity="0.85" />
+          <stop offset="0.75" stopColor="#f6d3c8" stopOpacity="0.4" />
+          <stop offset="1" stopColor="#f6d3c8" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="mr-sandstone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#c47a5f" />
+          <stop offset="1" stopColor="#a35a45" />
+        </linearGradient>
+        <linearGradient id="mr-lawn" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#9fb886" stopOpacity="0" />
+          <stop offset="0.18" stopColor="#9fb886" stopOpacity="0.85" />
+          <stop offset="0.5" stopColor="#8fac78" />
+          <stop offset="0.82" stopColor="#9fb886" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#9fb886" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="mr-water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f1e7d8" />
+          <stop offset="0.5" stopColor="#dfe6e2" />
+          <stop offset="1" stopColor="#c9d8d8" />
+        </linearGradient>
+        <linearGradient id="mr-cypress" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#6f8f5e" />
+          <stop offset="1" stopColor="#3f5c38" />
         </linearGradient>
         <pattern
           id="mr-jaali"
@@ -327,155 +373,409 @@ export function Lantern({
   );
 }
 
-/* ---------- Palace with reflecting pool ---------- */
+/* ---------- Taj Mahal with gardens and reflecting pool (viewBox 400 x 240) ---------- */
 
-function Minaret({ x, top, w = 9 }: { x: number; top: number; w?: number }) {
+const LINE = "#c4ab7f";
+
+/** Pointed (Mughal) arch outline inside a box. */
+function archPath(x: number, y: number, w: number, h: number) {
+  return `M${x} ${y + h}V${y + w * 0.62}C${x} ${y + w * 0.26} ${x + w * 0.34} ${y + w * 0.12} ${x + w / 2} ${y}C${x + w * 0.66} ${y + w * 0.12} ${x + w} ${y + w * 0.26} ${x + w} ${y + w * 0.62}V${y + h}Z`;
+}
+
+function Niche({
+  x,
+  y,
+  w,
+  h,
+  deep = false,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  deep?: boolean;
+}) {
   return (
     <g>
       <rect
-        x={x - w / 2}
-        y={top}
-        width={w}
-        height={160 - top}
-        fill="url(#mr-ivory)"
-        stroke="#c9a24f"
-        strokeWidth="0.8"
+        x={x - 2}
+        y={y - 3}
+        width={w + 4}
+        height={h + 3}
+        fill="none"
+        stroke={LINE}
+        strokeWidth="0.5"
+        opacity="0.8"
       />
       <path
-        d={`M${x - w / 2 - 2} ${top + 22}h${w + 4}M${x - w / 2 - 2} ${top + 52}h${w + 4}`}
-        stroke="#c9a24f"
-        strokeWidth="1"
+        d={archPath(x, y, w, h)}
+        fill={deep ? "url(#mr-taj-deep)" : "url(#mr-taj-niche)"}
+        stroke={LINE}
+        strokeWidth="0.5"
       />
-      <path
-        d={`M${x - w / 2 - 1} ${top}C${x - w / 2 - 1} ${top - 8} ${x} ${top - 10} ${x} ${top - 16}C${x} ${top - 10} ${x + w / 2 + 1} ${top - 8} ${x + w / 2 + 1} ${top}Z`}
-        fill="url(#mr-ivory)"
-        stroke="#c9a24f"
-        strokeWidth="0.8"
-      />
-      <path d={`M${x} ${top - 16}v-5`} stroke="#c9a24f" strokeWidth="0.8" />
     </g>
   );
 }
 
-function Cypress({ x, h = 34 }: { x: number; h?: number }) {
+/** Small domed kiosk (chhatri). Base sits at y. */
+function Chhatri({ cx, y, s = 1 }: { cx: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${cx} ${y}) scale(${s})`}>
+      <rect
+        x="-9"
+        y="-11"
+        width="18"
+        height="11"
+        fill="url(#mr-taj-cyl)"
+        stroke={LINE}
+        strokeWidth="0.5"
+      />
+      <path d={archPath(-6.5, -9, 5, 9)} fill="url(#mr-taj-deep)" />
+      <path d={archPath(1.5, -9, 5, 9)} fill="url(#mr-taj-deep)" />
+      <rect
+        x="-11.5"
+        y="-13"
+        width="23"
+        height="2.2"
+        fill="#fbf5ea"
+        stroke={LINE}
+        strokeWidth="0.5"
+      />
+      <path
+        d="M-8.5-13C-13-17-11-22.5-5.5-24.5-2.8-25.5-1-26.5 0-29.5 1-26.5 2.8-25.5 5.5-24.5 11-22.5 13-17 8.5-13Z"
+        fill="url(#mr-taj-dome)"
+        stroke={LINE}
+        strokeWidth="0.5"
+      />
+      <path d="M0-29.5V-35" stroke="#b8924a" strokeWidth="0.8" />
+      <circle cy="-32" r="0.9" fill="#b8924a" />
+    </g>
+  );
+}
+
+/** Slender corner pinnacle (guldasta). Base sits at y. */
+function Pinnacle({ x, y, h = 11 }: { x: number; y: number; h?: number }) {
+  return (
+    <g>
+      <rect
+        x={x - 1.3}
+        y={y - h}
+        width="2.6"
+        height={h}
+        fill="url(#mr-taj-cyl)"
+        stroke={LINE}
+        strokeWidth="0.4"
+      />
+      <path
+        d={`M${x - 2} ${y - h}C${x - 2} ${y - h - 3} ${x} ${y - h - 3.5} ${x} ${y - h - 5.5}C${x} ${y - h - 3.5} ${x + 2} ${y - h - 3} ${x + 2} ${y - h}Z`}
+        fill="url(#mr-taj-dome)"
+        stroke={LINE}
+        strokeWidth="0.4"
+      />
+    </g>
+  );
+}
+
+/** Freestanding minaret with three balconies and a crowning chhatri. Base at y=198. */
+function TajMinaret({ cx }: { cx: number }) {
+  const base = 198;
+  const top = 110;
+  const shaft = `M${cx - 6} ${base}L${cx - 4.4} ${top}H${cx + 4.4}L${cx + 6} ${base}Z`;
+  const widthAt = (y: number) => 4.4 + ((y - top) / (base - top)) * 1.6;
+  return (
+    <g>
+      <path d={shaft} fill="url(#mr-taj-cyl)" stroke={LINE} strokeWidth="0.5" />
+      {[176, 154, 132].map((y) => (
+        <g key={y}>
+          <rect
+            x={cx - widthAt(y) - 2.6}
+            y={y - 2.4}
+            width={(widthAt(y) + 2.6) * 2}
+            height="2.4"
+            fill="#fbf5ea"
+            stroke={LINE}
+            strokeWidth="0.45"
+          />
+          <path
+            d={`M${cx - widthAt(y) - 1.6} ${y}H${cx + widthAt(y) + 1.6}`}
+            stroke="#cdb894"
+            strokeWidth="1.2"
+          />
+        </g>
+      ))}
+      <rect
+        x={cx - 7.2}
+        y={top - 2.6}
+        width="14.4"
+        height="2.6"
+        fill="#fbf5ea"
+        stroke={LINE}
+        strokeWidth="0.45"
+      />
+      <Chhatri cx={cx} y={top - 2.6} s={0.62} />
+    </g>
+  );
+}
+
+/** Red sandstone side hall (mosque / jawab) with three white domes. */
+function SandstoneHall({ x }: { x: number }) {
+  return (
+    <g opacity="0.92">
+      <rect x={x} y="184" width="56" height="24" fill="url(#mr-sandstone)" />
+      <rect x={x} y="182" width="56" height="2.5" fill="#d79a80" />
+      {[x + 8, x + 22, x + 34, x + 48].map((nx, i) => (
+        <path
+          key={i}
+          d={archPath(nx - 4, 190, 8, 18 - (i === 1 || i === 2 ? 0 : 4))}
+          fill="#8f4a38"
+          stroke="#f3e2d4"
+          strokeWidth="0.5"
+        />
+      ))}
+      {[
+        [x + 12, 6],
+        [x + 28, 8.5],
+        [x + 44, 6],
+      ].map(([dx, r]) => (
+        <g key={dx}>
+          <path
+            d={`M${dx! - r!} 182C${dx! - r! - 2} ${182 - r!} ${dx! - 2} ${182 - r! * 1.4} ${dx} ${182 - r! * 1.9}C${dx! + 2} ${182 - r! * 1.4} ${dx! + r! + 2} ${182 - r!} ${dx! + r!} 182Z`}
+            fill="url(#mr-taj-dome)"
+            stroke={LINE}
+            strokeWidth="0.4"
+          />
+          <path
+            d={`M${dx} ${182 - r! * 1.9}v-3`}
+            stroke="#b8924a"
+            strokeWidth="0.6"
+          />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function Cypress({ x, base, h }: { x: number; base: number; h: number }) {
+  const w = h * 0.2;
   return (
     <path
-      d={`M${x} ${172 - h}C${x + 6} ${172 - h * 0.6} ${x + 6} ${168} ${x} 172C${x - 6} 168 ${x - 6} ${172 - h * 0.6} ${x} ${172 - h}Z`}
-      fill="#5f7d52"
-      opacity="0.85"
+      d={`M${x} ${base - h}C${x + w * 0.9} ${base - h * 0.62} ${x + w} ${base - h * 0.18} ${x} ${base}C${x - w} ${base - h * 0.18} ${x - w * 0.9} ${base - h * 0.62} ${x} ${base - h}Z`}
+      fill="url(#mr-cypress)"
     />
   );
 }
 
+/** The main dome silhouette, reused for its reflection in the pool. */
+const DOME =
+  "M178 93C166 86 161 71 169 60 177 49 193 44 200 33 207 44 223 49 231 60 239 71 234 86 222 93Z";
+
 export function PalaceArt() {
+  const cypressRows: [number, number, number][] = [
+    [182, 216, 9],
+    [175, 223, 13],
+    [166, 232, 18],
+    [154, 243, 24],
+    [152, 214, 10],
+    [140, 221, 14],
+    [124, 230, 19],
+    [104, 242, 26],
+  ];
   return (
     <g>
-      <ellipse cx="200" cy="96" rx="150" ry="90" fill="url(#mr-sun)" />
-      <Minaret x={70} top={78} w={8} />
-      <Minaret x={330} top={78} w={8} />
-      <Minaret x={104} top={52} />
-      <Minaret x={296} top={52} />
-      {/* wings */}
-      <rect
-        x="118"
-        y="108"
-        width="164"
-        height="52"
-        fill="url(#mr-ivory)"
-        stroke="#c9a24f"
-        strokeWidth="0.9"
-      />
-      <path d="M118 108h164" stroke="#c9a24f" strokeWidth="1.4" />
-      {[134, 152, 248, 266].map((x) => (
-        <path
-          key={x}
-          d={`M${x - 6} 150V128C${x - 6} 122 ${x} 119 ${x} 116C${x} 119 ${x + 6} 122 ${x + 6} 128V150Z`}
-          fill="#efe2cc"
-          stroke="#c9a24f"
-          strokeWidth="0.7"
-        />
-      ))}
-      {/* central iwan */}
-      <rect
-        x="168"
-        y="96"
-        width="64"
-        height="64"
-        fill="url(#mr-ivory)"
-        stroke="#c9a24f"
-        strokeWidth="0.9"
-      />
+      {/* sunset glow and a pair of birds */}
+      <ellipse cx="200" cy="112" rx="196" ry="112" fill="url(#mr-taj-sky)" />
       <path
-        d="M184 160V124C184 112 196 106 200 98C204 106 216 112 216 124V160Z"
-        fill="#ead9bc"
-        stroke="#c9a24f"
-        strokeWidth="0.9"
-      />
-      {/* drum and main dome */}
-      <rect
-        x="174"
-        y="84"
-        width="52"
-        height="12"
-        fill="url(#mr-ivory)"
-        stroke="#c9a24f"
+        d="M86 46q4-4 8 0q4-4 8 0M110 34q3-3 6 0q3-3 6 0"
+        stroke="#b9927a"
         strokeWidth="0.8"
+        fill="none"
+        strokeLinecap="round"
       />
-      <path
-        d="M170 86C164 62 188 50 200 30C212 50 236 62 230 86Z"
-        fill="url(#mr-ivory)"
-        stroke="#c9a24f"
-        strokeWidth="1"
-      />
-      <path d="M200 30V16" stroke="#c9a24f" strokeWidth="1.2" />
-      <circle cx="200" cy="20" r="2" fill="#c9a24f" />
-      {/* chhatris */}
-      {[146, 254].map((x) => (
-        <g key={x}>
-          <rect
-            x={x - 9}
-            y="96"
-            width="18"
-            height="12"
-            fill="url(#mr-ivory)"
-            stroke="#c9a24f"
-            strokeWidth="0.7"
-          />
-          <path
-            d={`M${x - 11} 97C${x - 11} 88 ${x} 84 ${x} 78C${x} 84 ${x + 11} 88 ${x + 11} 97Z`}
-            fill="url(#mr-ivory)"
-            stroke="#c9a24f"
-            strokeWidth="0.8"
-          />
-        </g>
-      ))}
-      {/* plinth, pool and reflection */}
+
+      <SandstoneHall x={10} />
+      <SandstoneHall x={334} />
+
+      {/* plinth with its arcade */}
       <rect
-        x="40"
-        y="160"
-        width="320"
-        height="8"
-        fill="#efe2cc"
-        stroke="#c9a24f"
-        strokeWidth="0.8"
-      />
-      <rect
-        x="150"
-        y="168"
-        width="100"
-        height="32"
-        fill="url(#mr-pool)"
-        stroke="#c9a24f"
+        x="64"
+        y="196"
+        width="272"
+        height="16"
+        fill="url(#mr-taj-marble)"
+        stroke={LINE}
         strokeWidth="0.6"
       />
-      <g opacity="0.18" transform="translate(0 336) scale(1 -1)">
+      <path d="M64 196H336" stroke="#fffdf8" strokeWidth="1" />
+      {Array.from({ length: 26 }, (_, i) => (
         <path
-          d="M170 168C164 144 188 132 200 112C212 132 236 144 230 168Z"
-          fill="#c9a24f"
+          key={i}
+          d={archPath(70 + i * 10.2, 200, 5.5, 9)}
+          fill="url(#mr-taj-niche)"
         />
+      ))}
+
+      <TajMinaret cx={84} />
+      <TajMinaret cx={316} />
+
+      {/* chhatris on the roof */}
+      <Chhatri cx={155} y={112} />
+      <Chhatri cx={245} y={112} />
+
+      {/* drum and onion dome */}
+      <rect
+        x="178"
+        y="91"
+        width="44"
+        height="21"
+        fill="url(#mr-taj-cyl)"
+        stroke={LINE}
+        strokeWidth="0.5"
+      />
+      <path d="M178 95H222M178 99H222" stroke={LINE} strokeWidth="0.4" />
+      <path d={DOME} fill="url(#mr-taj-dome)" stroke={LINE} strokeWidth="0.6" />
+      <path
+        d="M182 90C172 82 172 66 182 56"
+        stroke="#fffefb"
+        strokeWidth="1.6"
+        fill="none"
+        opacity="0.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M191 38C195 35 198 34 200 30 202 34 205 35 209 38"
+        fill="#fbf5ea"
+        stroke="#b8924a"
+        strokeWidth="0.6"
+      />
+      <path d="M200 30V12" stroke="#b8924a" strokeWidth="1" />
+      {[27, 22.5, 18].map((y, i) => (
+        <ellipse
+          key={y}
+          cx="200"
+          cy={y}
+          rx={2.2 - i * 0.35}
+          ry={1.6 - i * 0.2}
+          fill="url(#mr-gold)"
+        />
+      ))}
+      <path
+        d="M197.6 12.5a2.6 2.6 0 1 0 4.8 0 2 2 0 1 1-4.8 0Z"
+        fill="#b8924a"
+      />
+
+      {/* main mausoleum: chamfered corners, side bays, central pishtaq */}
+      <rect
+        x="130"
+        y="112"
+        width="140"
+        height="84"
+        fill="url(#mr-taj-marble)"
+        stroke={LINE}
+        strokeWidth="0.6"
+      />
+      <rect x="130" y="112" width="14" height="84" fill="url(#mr-taj-side)" />
+      <rect x="256" y="112" width="14" height="84" fill="url(#mr-taj-side)" />
+      <Niche x={133} y={121} w={8} h={28} />
+      <Niche x={133} y={158} w={8} h={36} />
+      <Niche x={259} y={121} w={8} h={28} />
+      <Niche x={259} y={158} w={8} h={36} />
+      <Niche x={149} y={120} w={24} h={31} />
+      <Niche x={149} y={158} w={24} h={38} deep />
+      <Niche x={227} y={120} w={24} h={31} />
+      <Niche x={227} y={158} w={24} h={38} deep />
+      <path d="M130 112H270" stroke="#fffdf8" strokeWidth="1.2" />
+      <path
+        d="M131 110.5H269"
+        stroke={LINE}
+        strokeWidth="1.4"
+        strokeDasharray="1.2 1.6"
+      />
+
+      <rect
+        x="178"
+        y="102"
+        width="44"
+        height="94"
+        fill="url(#mr-taj-marble)"
+        stroke={LINE}
+        strokeWidth="0.7"
+      />
+      <rect
+        x="181.5"
+        y="105.5"
+        width="37"
+        height="90.5"
+        fill="none"
+        stroke="#b8924a"
+        strokeWidth="0.6"
+        opacity="0.7"
+      />
+      <rect
+        x="183.5"
+        y="107.5"
+        width="33"
+        height="88.5"
+        fill="none"
+        stroke="#b8924a"
+        strokeWidth="0.4"
+        strokeDasharray="1.5 1"
+        opacity="0.6"
+      />
+      <path
+        d={archPath(186, 115, 28, 81)}
+        fill="url(#mr-taj-deep)"
+        stroke={LINE}
+        strokeWidth="0.7"
+      />
+      <path
+        d={archPath(195, 139, 10, 15)}
+        fill="#d5c09a"
+        stroke={LINE}
+        strokeWidth="0.4"
+      />
+      <path
+        d="M196 142.5H204M196 146H204M196 149.5H204M200 140V154"
+        stroke="#efe3cf"
+        strokeWidth="0.4"
+      />
+      <path
+        d={archPath(193, 160, 14, 36)}
+        fill="#bfa47a"
+        stroke={LINE}
+        strokeWidth="0.5"
+      />
+      <path
+        d="M178 101H222"
+        stroke={LINE}
+        strokeWidth="1.6"
+        strokeDasharray="1.2 1.6"
+      />
+
+      <Pinnacle x={130} y={110} h={10} />
+      <Pinnacle x={270} y={110} h={10} />
+      <Pinnacle x={178} y={100} h={12} />
+      <Pinnacle x={222} y={100} h={12} />
+
+      {/* lawns, reflecting pool, reflection and cypress avenues */}
+      <rect x="0" y="210" width="400" height="30" fill="url(#mr-lawn)" />
+      <path d="M163 240L185 213H215L237 240Z" fill="#f6efe2" />
+      <path d="M167 240L187 214.5H213L233 240Z" fill="url(#mr-water)" />
+      <g opacity="0.32" transform="translate(0 233) scale(1 -0.2)">
+        <path d={DOME} fill="#fffdf8" />
+        <rect x="178" y="91" width="44" height="21" fill="#fffdf8" />
       </g>
-      {[60, 84, 128, 272, 316, 340].map((x, i) => (
-        <Cypress key={x} x={x} h={i % 2 ? 28 : 36} />
+      <path
+        d="M184 222H199M203 226H218M180 232H194M206 235H222"
+        stroke="#fffdf8"
+        strokeWidth="0.7"
+        opacity="0.8"
+        strokeLinecap="round"
+      />
+      {cypressRows.map(([x, base, h]) => (
+        <g key={`${x}-${base}`}>
+          <Cypress x={x} base={base} h={h} />
+          <Cypress x={400 - x} base={base} h={h} />
+        </g>
       ))}
     </g>
   );
@@ -485,7 +785,7 @@ export function Palace({ className = "" }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 400 200"
+      viewBox="0 0 400 240"
       fill="none"
       aria-hidden="true"
     >
@@ -611,12 +911,12 @@ export function DoorArch() {
       <g className="door-light">
         <path d={opening} fill="url(#mr-light)" />
         <svg
-          x="60"
-          y="420"
-          width="280"
-          height="140"
-          viewBox="0 0 400 200"
-          opacity="0.9"
+          x="56"
+          y="384"
+          width="288"
+          height="173"
+          viewBox="0 0 400 240"
+          opacity="0.95"
         >
           <PalaceArt />
         </svg>

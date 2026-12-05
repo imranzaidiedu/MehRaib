@@ -38,6 +38,10 @@ import {
 } from "./Royal";
 
 const allIds = invitation.events.map((event) => event.id);
+/** Save the Date always reveals the Wedding (Shalima) date, whichever events a link shows. */
+const saveTheDateEvent =
+  invitation.events.find((event) => event.id === "wedding") ??
+  invitation.events[0]!;
 const asset = (path: string) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 const firstName = (full: string) => full.split(" ")[0] ?? full;
@@ -174,12 +178,11 @@ export function Invitation() {
                     title="Save the Date"
                   />
                   <p className="mx-auto -mt-2 mb-8 max-w-sm text-center text-lg text-muted-foreground">
-                    Beneath the gold lies the day your celebrations with us
-                    begin.
+                    Beneath the gold lies the date of our wedding day.
                   </p>
                 </Reveal>
                 <Reveal delay={120}>
-                  <ScratchReveal event={firstEvent} />
+                  <ScratchReveal event={saveTheDateEvent} />
                 </Reveal>
               </section>
 

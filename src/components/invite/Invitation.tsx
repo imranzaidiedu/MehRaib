@@ -6,6 +6,7 @@ import { googleCalendarUrl, icsFile } from "@/lib/calendar";
 import { celebrate } from "@/lib/confetti";
 import { Rsvp } from "./Rsvp";
 import { Reveal, ScrollAmbience } from "./Motion";
+import { Backdrop } from "./Backdrop";
 import { VenueMap } from "./VenueMap";
 
 const allIds = invitation.events.map((event) => event.id);
@@ -65,13 +66,14 @@ export function Invitation() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-background pattern-bg text-foreground">
+    <div className="relative min-h-screen overflow-x-clip text-foreground">
       <audio ref={audio} src={asset(invitation.musicUrl)} loop preload="none" onError={() => setHasMusic(false)} />
 
       {!opened && <Cover name={invitee?.name} loading={loading} onOpen={open} />}
 
       {opened && (
         <>
+          <Backdrop variant="page" />
           <ScrollAmbience />
           {hasMusic && (
             <button
@@ -118,10 +120,9 @@ export function Invitation() {
 
 function Cover({ name, loading, onOpen }: { name: string | undefined; loading: boolean; onOpen: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-background pattern-bg px-6">
-      <div className="ambient-piece cover-orbit left-[8%] top-[12%]" aria-hidden="true" />
-      <div className="ambient-piece ambient-piece-green cover-orbit right-[10%] top-[22%]" aria-hidden="true" />
-      <div className="relative w-full max-w-sm rounded-3xl border border-border bg-ivory p-8 text-center text-ivory-foreground shadow-elegant animate-rise">
+    <div className="fixed inset-0 z-50 grid place-items-center overflow-hidden bg-[#4a1019] px-6">
+      <Backdrop variant="cover" />
+      <div className="relative w-full max-w-sm rounded-3xl border border-border bg-ivory p-8 text-center text-ivory-foreground shadow-[0_30px_80px_-20px_rgb(0_0_0/0.65)] ring-1 ring-[#f1dcae]/40 animate-rise">
         <div className="absolute inset-3 rounded-2xl border border-border" aria-hidden="true" />
         <div className="relative">
           <p className="font-urdu text-2xl text-secondary" lang="ar">بِسْمِ ٱللَّٰهِ</p>

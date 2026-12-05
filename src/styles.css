@@ -134,7 +134,7 @@
 }
 .reveal[data-direction="left"] { transform: translateX(-44px) scale(0.985); }
 .reveal[data-direction="right"] { transform: translateX(44px) scale(0.985); }
-.reveal-visible { opacity: 1; transform: none; }
+.reveal.reveal-visible { opacity: 1; transform: none; }
 
 .ambient-drift {
   --scroll-drift: 0px;
@@ -190,4 +190,114 @@
   .animate-rise, .ambient-piece { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .ambient-drift { transform: none; }
+}
+
+
+/* ---------- Backgrounds: cover (entry) + invitation page — see components/invite/Backdrop.tsx ---------- */
+.backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.backdrop-page { position: fixed; }
+.backdrop > * { position: absolute; }
+.backdrop-wash, .backdrop-jaali { inset: 0; }
+
+.backdrop .fl-stem { fill: none; stroke: var(--fl-stem); stroke-width: 1.6; stroke-linecap: round; }
+.backdrop .fl-thin { stroke-width: 1.1; }
+.backdrop .fl-leaf { fill: var(--fl-leaf); }
+.backdrop .fl-paisley { fill: none; stroke: var(--fl-stem); stroke-width: 1.5; stroke-linecap: round; }
+.backdrop .fl-bloom { fill: var(--fl-bloom); fill-opacity: 0.5; stroke: var(--fl-bloom); stroke-width: 0.8; }
+.backdrop .fl-center { fill: var(--fl-center); }
+.backdrop .fl-dot { fill: var(--fl-dot); }
+
+.backdrop-corner { width: clamp(108px, 24vw, 250px); height: auto; }
+.backdrop-corner-tl { top: 0; left: 0; }
+.backdrop-corner-tr { top: 0; right: 0; transform: scaleX(-1); }
+.backdrop-corner-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.backdrop-corner-br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+/* Cover: deep maroon velvet, champagne lattice, Mughal arch and soft twinkles */
+.backdrop-cover {
+  --line: #f1dcae;
+  --fl-stem: var(--line);
+  --fl-leaf: var(--line);
+  --fl-bloom: #f6e3bd;
+  --fl-center: #872330;
+  --fl-dot: var(--line);
+  background: #4a1019;
+}
+.backdrop-cover .backdrop-wash {
+  background:
+    radial-gradient(ellipse 55% 42% at 50% 46%, rgb(190 80 90 / 45%), transparent 70%),
+    radial-gradient(ellipse 90% 45% at 50% 112%, rgb(15 79 46 / 60%), transparent 70%),
+    radial-gradient(circle at 50% 42%, #8a2533 0%, #5c1421 55%, #2e0810 100%);
+}
+.backdrop-cover .backdrop-jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f1dcae' stroke-width='1'%3E%3Cpath d='M28 28h24v24H28zM40 23.03L56.97 40 40 56.97 23.03 40z'/%3E%3Cpath d='M-12-12h24v24h-24zM68-12h24v24H68zM-12 68h24v24h-24zM68 68h24v24H68z'/%3E%3Cpath d='M0-16.97L16.97 0 0 16.97-16.97 0zM80-16.97L96.97 0 80 16.97 63.03 0zM0 63.03L16.97 80 0 96.97-16.97 80zM80 63.03L96.97 80 80 96.97 63.03 80z'/%3E%3Cpath d='M40 0l8 8-8 8-8-8zM0 40l8-8 8 8-8 8zM80 40l-8-8-8 8 8 8zM40 80l8-8-8-8-8 8z'/%3E%3Cpath d='M40 16v7.03M40 56.97V64M16 40h7.03M56.97 40H64M28 28L12 12M52 28l16-16M28 52L12 68M52 52l16 16'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+  background-position: center;
+  opacity: 0.16;
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 46%, transparent 20%, #000 85%);
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 46%, transparent 20%, #000 85%);
+}
+.backdrop-cover .backdrop-corner { opacity: 0.7; }
+.backdrop-arch {
+  top: 12px;
+  left: 50%;
+  width: min(calc(100% - 20px), 560px);
+  height: calc(100% - 24px);
+  transform: translateX(-50%);
+  stroke: var(--line);
+  stroke-width: 1.4;
+  opacity: 0.55;
+}
+.backdrop-arch .arch-inner { stroke-dasharray: 2 5; opacity: 0.8; }
+.backdrop-twinkle {
+  width: 14px;
+  height: 14px;
+  fill: #f6e3bd;
+  opacity: 0.2;
+  animation: backdrop-twinkle 4.5s ease-in-out infinite;
+}
+@keyframes backdrop-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.55) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1) rotate(45deg); }
+}
+
+/* Invitation page: warm ivory, rose and sage washes, faint lattice, mehndi corners and a double frame */
+.backdrop-page {
+  --fl-stem: #0f4f2e;
+  --fl-leaf: #3d7656;
+  --fl-bloom: #872330;
+  --fl-center: #e7c9a2;
+  --fl-dot: #872330;
+  background: var(--background);
+}
+.backdrop-page .backdrop-wash {
+  background:
+    radial-gradient(ellipse 75% 38% at 50% -6%, rgb(135 35 48 / 13%), transparent 70%),
+    radial-gradient(ellipse 55% 40% at -5% 100%, rgb(15 79 46 / 13%), transparent 70%),
+    radial-gradient(ellipse 50% 38% at 105% 62%, rgb(168 85 80 / 11%), transparent 70%);
+}
+.backdrop-page .backdrop-jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23872330' stroke-width='1'%3E%3Cpath d='M28 28h24v24H28zM40 23.03L56.97 40 40 56.97 23.03 40z'/%3E%3Cpath d='M-12-12h24v24h-24zM68-12h24v24H68zM-12 68h24v24h-24zM68 68h24v24H68z'/%3E%3Cpath d='M0-16.97L16.97 0 0 16.97-16.97 0zM80-16.97L96.97 0 80 16.97 63.03 0zM0 63.03L16.97 80 0 96.97-16.97 80zM80 63.03L96.97 80 80 96.97 63.03 80z'/%3E%3Cpath d='M40 0l8 8-8 8-8-8zM0 40l8-8 8 8-8 8zM80 40l-8-8-8 8 8 8zM40 80l8-8-8-8-8 8z'/%3E%3Cpath d='M40 16v7.03M40 56.97V64M16 40h7.03M56.97 40H64M28 28L12 12M52 28l16-16M28 52L12 68M52 52l16 16'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  background-position: center top;
+  opacity: 0.075;
+  -webkit-mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / 40%) 35%, rgb(0 0 0 / 40%) 65%, #000);
+  mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / 40%) 35%, rgb(0 0 0 / 40%) 65%, #000);
+}
+.backdrop-page .backdrop-corner { opacity: 0.5; }
+.backdrop-frame {
+  inset: 10px;
+  border: 1px solid rgb(135 35 48 / 20%);
+  border-radius: 22px;
+}
+.backdrop-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgb(15 79 46 / 18%);
+  border-radius: 17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop-twinkle { animation: none; opacity: 0.5; }
 }

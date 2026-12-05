@@ -5,11 +5,12 @@ type CelebrateOptions = {
 
 /** canvas-confetti accepts hex colors, while the design tokens use OKLCH. */
 function oklchToHex(color: string): string {
-  const match = color.match(/oklch\(\s*([\d.]+)\s+([\d.]+)\s+(-?[\d.]+)/);
+  // The production CSS minifier rewrites "oklch(0.42 0.135 18)" as "oklch(42% .135 18)", so accept both.
+  const match = color.match(/oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+(-?[\d.]+)/);
   if (!match) throw new Error(`Unsupported confetti color: ${color}`);
-  const lightness = Number(match[1]);
-  const chroma = Number(match[2]);
-  const hue = (Number(match[3]) * Math.PI) / 180;
+  const lightness = Number(match[1]) / (match[2] ? 100 : 1);
+  const chroma = Number(match[3]);
+  const hue = (Number(match[4]) * Math.PI) / 180;
   const a = chroma * Math.cos(hue);
   const b = chroma * Math.sin(hue);
   const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;

@@ -514,17 +514,17 @@ function EventCard({ event, index }: { event: WeddingEvent; index: number }) {
 function Footer() {
   const { groom, bride } = invitation;
   return (
-    <footer className="relative pt-20 text-center">
-      <RoseCorner className="footer-rose" />
-      <p className="font-script text-3xl text-gold">With love and duas</p>
-      <p className="mt-2 font-display text-3xl font-semibold text-primary sm:text-4xl">
+    <footer className="royal-footer">
+      <Valance />
+      <p className="font-script text-4xl text-gold-light">With love and duas</p>
+      <p className="mt-2 font-display text-3xl font-semibold text-[#fffaf1] sm:text-4xl">
         {firstName(groom.name)} &amp; {firstName(bride.name)}
       </p>
       <GoldDivider className="mx-auto mt-5 w-44" />
-      <p className="mt-5 font-royal text-2xl tracking-[0.3em] text-gold">
+      <p className="mt-5 font-royal text-2xl tracking-[0.3em] text-gold-light">
         {invitation.hashtag}
       </p>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <p className="mt-2 text-sm text-[#f1e3c8]">
         Share your moments with our hashtag
       </p>
     </footer>

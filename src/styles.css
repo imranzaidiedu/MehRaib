@@ -73,7 +73,7 @@
   --secondary-foreground: #fffaf1;
   --muted: #f1e6d4;
   --muted-foreground: #6f5848;
-  --accent: #f3d9d6;
+  --accent: #f1e3c8;
   --accent-foreground: #6b2433;
   --destructive: #b3261e;
   --destructive-foreground: #fffaf1;
@@ -83,7 +83,7 @@
   --ivory: #fffaf1;
   --ivory-foreground: #4a1d28;
   --gold-glow: #c9a24f;
-  --rose: #d98f98;
+  --rose: #8e2436;
   --gradient-gold: linear-gradient(135deg, #6e4c15 0%, #9c7430 30%, #c09848 50%, #9c7430 70%, #6e4c15 100%);
   --gradient-gold-text: linear-gradient(110deg, #7a5518 0%, #a97f33 25%, #e2c27a 42%, #a97f33 58%, #7a5518 75%, #a97f33 100%);
   --shadow-elegant: 0 22px 50px -26px rgb(74 29 40 / 40%);
@@ -121,6 +121,15 @@
   background-clip: text;
   color: transparent;
   /* Gold is painted only inside the box, so give tall script swashes room. */
+  padding-block: 0.15em;
+  animation: gold-shimmer 7s linear infinite;
+}
+@utility text-gold-light {
+  background: linear-gradient(110deg, #c9a24f 0%, #f3dfa6 30%, #fff3cf 45%, #f3dfa6 60%, #c9a24f 80%, #f3dfa6 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   padding-block: 0.15em;
   animation: gold-shimmer 7s linear infinite;
 }
@@ -285,7 +294,7 @@
   bottom: 100%;
   width: 1px;
   height: 34px;
-  background: linear-gradient(#c27583, #c9a24f);
+  background: linear-gradient(#7a2636, #c9a24f);
 }
 @keyframes tag-swing {
   from { transform: translateX(-50%) rotate(-2.5deg); }
@@ -346,8 +355,8 @@
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
-.petal-0 { background: radial-gradient(circle at 30% 30%, #fde3e6, #e8a3ad); }
-.petal-1 { background: radial-gradient(circle at 30% 30%, #f8d0d5, #d98894); }
+.petal-0 { background: radial-gradient(circle at 30% 30%, #c4566a, #7a2636); }
+.petal-1 { background: radial-gradient(circle at 30% 30%, #9e3344, #5b1726); }
 .petal-2 { background: radial-gradient(circle at 30% 30%, #fff1e0, #ecc9a6); }
 @keyframes petal-fall {
   0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
@@ -418,7 +427,7 @@
   padding: 26px 20px 22px;
   text-align: center;
   color: #fffaf1;
-  background: linear-gradient(135deg, #a85a68, #d99aa3 50%, #a85a68);
+  background: linear-gradient(135deg, #4f1220, #8e3445 50%, #4f1220);
   text-shadow: 0 1px 2px rgb(90 30 40 / 35%);
 }
 .event-head::before {
@@ -440,7 +449,28 @@
 .event-rose { position: absolute; top: -20px; z-index: 2; width: 88px; pointer-events: none; }
 .event-rose-left { left: -16px; }
 .event-rose-right { right: -16px; transform: scaleX(-1); }
-.footer-rose { width: 110px; margin: 0 auto -8px; transform: rotate(45deg); }
+/* Maroon footer band with a scalloped top edge */
+.royal-footer {
+  position: relative;
+  width: 100vw;
+  margin: 5rem 0 -6rem calc(50% - 50vw);
+  padding: 0 20px 7rem;
+  text-align: center;
+  color: #fffaf1;
+  background: linear-gradient(#6b1d2d, #4f1220);
+}
+.royal-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--damask);
+  opacity: 0.1;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.royal-footer > * { position: relative; }
+.royal-footer .valance { transform: scaleY(-1); margin-top: -33px; margin-bottom: 3.5rem; }
+.royal-footer .valance::after { background: #6b1d2d; }
 
 /* ---------- Scratch-to-reveal ---------- */
 .scratch-card {
@@ -487,7 +517,7 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-rise, .text-gold, .cover-title, .cover-lantern, .door-frame, .lantern, .lantern-glow, .dove, .gift-tag, .cover-hint, .cover-hint-ring, .loader-orbit, .cover-wall::after { animation: none; }
+  .animate-rise, .text-gold, .text-gold-light, .cover-title, .cover-lantern, .door-frame, .lantern, .lantern-glow, .dove, .gift-tag, .cover-hint, .cover-hint-ring, .loader-orbit, .cover-wall::after { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .falling-petals { display: none; }
   .cover-stage, .door-leaf, .royal-cover { transition-duration: 0.01s; transition-delay: 0s; }

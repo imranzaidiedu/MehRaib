@@ -3,8 +3,8 @@ type CelebrateOptions = {
   origin?: { x: number; y: number };
 };
 
-/** Rose, blush and gold, matching the royal theme. */
-const colors = ["#e8a7ae", "#f6d5d8", "#d98f98", "#c9a24f", "#f1dca4"];
+/** Maroon, crimson and gold, matching the royal theme. */
+const colors = ["#7a2636", "#a8364a", "#5b1726", "#c9a24f", "#f1dca4"];
 
 export async function celebrate(options: CelebrateOptions = {}) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

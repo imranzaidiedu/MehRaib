@@ -18,15 +18,15 @@ export function RoyalDefs() {
     >
       <defs>
         <radialGradient id="mr-rose" cx="45%" cy="40%" r="65%">
-          <stop offset="0" stopColor="#fde8ea" />
-          <stop offset="0.45" stopColor="#f2b9c0" />
-          <stop offset="0.8" stopColor="#dd8f9a" />
-          <stop offset="1" stopColor="#c3707e" />
+          <stop offset="0" stopColor="#d8737f" />
+          <stop offset="0.45" stopColor="#a8364a" />
+          <stop offset="0.8" stopColor="#7e1f31" />
+          <stop offset="1" stopColor="#5e1424" />
         </radialGradient>
         <radialGradient id="mr-rose-deep" cx="45%" cy="40%" r="65%">
-          <stop offset="0" stopColor="#f6c9cf" />
-          <stop offset="0.6" stopColor="#d9828f" />
-          <stop offset="1" stopColor="#a9505f" />
+          <stop offset="0" stopColor="#a8414f" />
+          <stop offset="0.6" stopColor="#6b1a2a" />
+          <stop offset="1" stopColor="#420b16" />
         </radialGradient>
         <linearGradient id="mr-leaf" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#93ab78" />
@@ -49,11 +49,11 @@ export function RoyalDefs() {
           <stop offset="1" stopColor="#f3e6cf" />
         </linearGradient>
         <linearGradient id="mr-satin" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f3c3ca" />
-          <stop offset="0.3" stopColor="#e3a0aa" />
-          <stop offset="0.5" stopColor="#fbe1e4" />
-          <stop offset="0.72" stopColor="#dc919d" />
-          <stop offset="1" stopColor="#c27583" />
+          <stop offset="0" stopColor="#8e3445" />
+          <stop offset="0.3" stopColor="#6b1d2d" />
+          <stop offset="0.5" stopColor="#b25566" />
+          <stop offset="0.72" stopColor="#5e1726" />
+          <stop offset="1" stopColor="#470f1c" />
         </linearGradient>
         <radialGradient id="mr-light" cx="50%" cy="38%" r="70%">
           <stop offset="0" stopColor="#fffef8" />
@@ -96,9 +96,9 @@ export function RoyalDefs() {
         </linearGradient>
         <radialGradient id="mr-taj-sky" cx="50%" cy="58%" r="55%">
           <stop offset="0" stopColor="#fff2d6" stopOpacity="1" />
-          <stop offset="0.45" stopColor="#fbdccf" stopOpacity="0.85" />
-          <stop offset="0.75" stopColor="#f6d3c8" stopOpacity="0.4" />
-          <stop offset="1" stopColor="#f6d3c8" stopOpacity="0" />
+          <stop offset="0.45" stopColor="#f8e1c0" stopOpacity="0.85" />
+          <stop offset="0.75" stopColor="#f2d6ae" stopOpacity="0.4" />
+          <stop offset="1" stopColor="#f2d6ae" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="mr-sandstone" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#c47a5f" />
@@ -173,31 +173,31 @@ export function Rose({
       <path
         d="M-8 2C-7-6 6-8 8 0 8 6 1 9-4 7"
         fill="none"
-        stroke="#b25d6c"
+        stroke="#4a0c18"
         strokeWidth="0.9"
         strokeLinecap="round"
       />
       <path
         d="M-4 1C-4-4 4-4 4 0 4 3 0 5-1.5 3"
         fill="none"
-        stroke="#b25d6c"
+        stroke="#4a0c18"
         strokeWidth="0.9"
         strokeLinecap="round"
       />
       <path
         d="M-1-0.5c1-2 3-1 2 1"
         fill="none"
-        stroke="#a24f5e"
+        stroke="#3c0913"
         strokeWidth="0.8"
         strokeLinecap="round"
       />
       <path
         d="M-9.5 3c2 5 7 7 12 6"
         fill="none"
-        stroke="#fbe1e4"
+        stroke="#e7a2ab"
         strokeWidth="0.8"
         strokeLinecap="round"
-        opacity="0.8"
+        opacity="0.55"
       />
     </g>
   );
@@ -367,7 +367,7 @@ export function Lantern({
       <path d="M30 146V160" stroke="#c9a24f" strokeWidth="1.4" />
       <path
         d="M30 160C27 163 27 166 30 170 33 166 33 163 30 160Z"
-        fill="#d98f98"
+        fill="#7a2636"
       />
     </svg>
   );
@@ -858,7 +858,7 @@ export function DoorLeaf({ mirrored = false }: { mirrored?: boolean }) {
       <rect x="0" y="286" width="150" height="26" fill="url(#mr-satin)" />
       <path
         d="M0 287H150M0 311H150"
-        stroke="#c27583"
+        stroke="#c9a24f"
         strokeWidth="0.8"
         opacity="0.6"
       />
@@ -1004,18 +1004,18 @@ export function Bow() {
       <path
         d="M70 52C52 22 18 14 10 30 4 44 20 66 70 60Z"
         fill="url(#mr-satin)"
-        stroke="#c27583"
+        stroke="#c9a24f"
         strokeWidth="1"
       />
       <path
         d="M70 52C88 22 122 14 130 30 136 44 120 66 70 60Z"
         fill="url(#mr-satin)"
-        stroke="#c27583"
+        stroke="#c9a24f"
         strokeWidth="1"
       />
       <path
         d="M24 32C34 30 52 40 64 52M116 32C106 30 88 40 76 52"
-        stroke="#fbe1e4"
+        stroke="#d68e9a"
         strokeWidth="1.4"
         fill="none"
         opacity="0.8"
@@ -1023,13 +1023,13 @@ export function Bow() {
       <path
         d="M64 60C58 78 50 98 40 116L54 112 60 120C64 100 68 80 70 62Z"
         fill="url(#mr-satin)"
-        stroke="#c27583"
+        stroke="#c9a24f"
         strokeWidth="1"
       />
       <path
         d="M76 60C82 78 90 98 100 116L86 112 80 120C76 100 72 80 70 62Z"
         fill="url(#mr-satin)"
-        stroke="#c27583"
+        stroke="#c9a24f"
         strokeWidth="1"
       />
       <rect
@@ -1039,7 +1039,7 @@ export function Bow() {
         height="18"
         rx="6"
         fill="url(#mr-satin)"
-        stroke="#c27583"
+        stroke="#c9a24f"
         strokeWidth="1"
       />
     </svg>

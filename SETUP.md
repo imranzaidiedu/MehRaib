@@ -30,8 +30,8 @@ Add `value` to the URL. The selected events appear in the event cards, RSVP form
 | URL value | Events shown |
 |---|---|
 | `?value=1` | Nikah only |
-| `?value=2` | Mehndi and Wedding (Shalima) |
-| `?value=3` | Wedding (Shalima) only |
+| `?value=2` | Mehndi and Wedding Ceremony |
+| `?value=3` | Wedding Ceremony only |
 | No `value` | All three events |
 
 Combine it with a guest name:
@@ -106,7 +106,7 @@ A normal Google Sheet editing link cannot accept submissions from a static websi
 
 Each submission appends exactly two values:
 - **Name:** the guest's entered name
-- **Number of guests:** the selected party size (1–10), or `0` when every shown event is declined
+- **Number of guests:** `1` when the guest accepts any event, or `0` when every shown event is declined
 
 If you edit the script later, use **Deploy → Manage deployments → Edit → New version**. The web-app URL stays the same.
 

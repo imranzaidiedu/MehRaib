@@ -39,7 +39,7 @@ import {
 } from "./Royal";
 
 const allIds = invitation.events.map((event) => event.id);
-/** Save the Date and the countdown always use the Wedding (Shalima) date, whichever events a link shows. */
+/** Save the Date and the countdown always use the Wedding Ceremony date, whichever events a link shows. */
 const weddingEvent =
   invitation.events.find((event) => event.id === "wedding") ??
   invitation.events[0]!;
@@ -173,10 +173,7 @@ export function Invitation() {
 
               <section className="py-14" aria-label="Save the date">
                 <Reveal>
-                  <SectionTitle
-                    eyebrow="A golden secret"
-                    title="Save the Date"
-                  />
+                  <SectionTitle title="Save the Date" />
                   <p className="mx-auto -mt-2 mb-8 max-w-sm text-center text-lg text-muted-foreground">
                     Beneath the gold lies the date of our wedding day.
                   </p>
@@ -326,10 +323,10 @@ function Cover({
 
 /* ---------- Main page sections ---------- */
 
-function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
+function SectionTitle({ eyebrow, title }: { eyebrow?: string; title: string }) {
   return (
     <div className="mb-6 text-center">
-      <p className="font-script text-3xl text-gold">{eyebrow}</p>
+      {eyebrow && <p className="font-script text-3xl text-gold">{eyebrow}</p>}
       <h2 className="mt-1 font-display text-4xl font-semibold text-primary sm:text-5xl">
         {title}
       </h2>

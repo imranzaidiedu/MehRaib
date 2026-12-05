@@ -6,7 +6,6 @@ import { buildRsvpPayload, type RsvpAnswer } from "@/lib/rsvp";
 export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName: string }) {
   const [name, setName] = useState(guestName);
   const [answers, setAnswers] = useState<Partial<Record<EventId, RsvpAnswer>>>({});
-  const [guestCount, setGuestCount] = useState(1);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   const displayName = name || guestName;
@@ -17,7 +16,7 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
     ev.preventDefault();
     if (!complete) return;
     setStatus("sending");
-    const payload = buildRsvpPayload(displayName, answers, guestCount);
+    const payload = buildRsvpPayload(displayName, answers);
     try {
       if (!invitation.rsvpEndpoint) throw new Error("RSVP endpoint not configured");
       await fetch(invitation.rsvpEndpoint, {
@@ -103,19 +102,6 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
             </div>
           </fieldset>
         ))}
-        {attending && (
-          <label className="flex items-center justify-between gap-4 rounded-xl border border-border bg-background p-4">
-            <span className="text-sm font-semibold uppercase tracking-widest">Number of guests</span>
-            <select
-              value={guestCount}
-              onChange={(event) => setGuestCount(Number(event.target.value))}
-              className="rounded-lg border border-input bg-card px-4 py-2 text-lg"
-              aria-label="Number of guests"
-            >
-              {Array.from({ length: 10 }, (_, index) => index + 1).map((number) => <option key={number} value={number}>{number}</option>)}
-            </select>
-          </label>
-        )}
         {status === "error" && <p className="text-sm text-destructive" role="alert">We couldn't send your response. Please try again or contact the family directly.</p>}
         <button
           disabled={!complete || status === "sending"}

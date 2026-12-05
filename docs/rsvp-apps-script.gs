@@ -8,8 +8,8 @@
 //   4. Authorise when Google asks, then copy the Web app URL (ends in /exec)
 //      into rsvpEndpoint in src/config/invitation.ts.
 //
-// Each RSVP adds one new row: the guest's name under "Name" and the party size
-// under "Number of guests" (0 when they decline every event shown to them).
+// Each RSVP adds one new row: the guest's name under "Name" and, under
+// "Number of guests", 1 if they accept any event or 0 if they decline them all.
 
 var RSVP_SHEET_ID = "1HHGkKTV5wHmOwEBa3zye7KIZtcrP32-HX41-E7MWLQM";
 var RSVP_TAB_NAME = "Sheet1";

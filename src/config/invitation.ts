@@ -19,7 +19,7 @@ export interface WeddingEvent {
 
 export const invitation = {
   groom: { name: "Faiz Ali Mehdi", parents: "Mr. & Mrs. Syed Azhar Hussain" },
-  bride: { name: "Laraib Ali", parents: "Mr. & Mrs. Zahid Ali" },
+  bride: { name: "Laraib Ali", parents: "Mr. Zahid Ali" },
   hashtag: "#MehRaib",
   city: "Multan",
   /** Drop an audio file in /public and point to it (relative to the site root). */

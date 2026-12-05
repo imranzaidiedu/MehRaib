@@ -33,6 +33,24 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
     }
   };
 
+  if (status === "done" && !attending) {
+    // Shown when the guest declined every event on their invitation.
+    return (
+      <section className="flex h-full flex-col items-center justify-center royal-card p-8 text-center shadow-elegant" aria-live="polite">
+        <p className="font-urdu text-3xl leading-loose text-secondary" lang="ur">اپنی دعاؤں میں یاد رکھیے گا</p>
+        <h2 className="mt-3 font-script text-5xl leading-tight text-gold">You'll be dearly missed</h2>
+        <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
+          Thank you for letting us know, {displayName.trim()}. Our celebrations won't feel quite complete without you, and we will
+          dearly miss you on our special day.
+        </p>
+        <p className="mt-3 max-w-md text-lg leading-relaxed text-muted-foreground">
+          Please keep us in your prayers and duas as we begin this new journey together.
+        </p>
+        <p className="mt-5 font-script text-3xl text-primary">With love, Faiz &amp; Laraib</p>
+      </section>
+    );
+  }
+
   if (status === "done") {
     return (
       <section className="flex h-full flex-col items-center justify-center royal-card p-8 text-center shadow-elegant" aria-live="polite">

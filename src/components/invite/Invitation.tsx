@@ -19,6 +19,7 @@ import { Reveal, ScrollAmbience } from "./Motion";
 import { Backdrop } from "./Backdrop";
 import { Loader, useAssetsReady } from "./Loader";
 import { ScratchReveal } from "./ScratchReveal";
+import { EventTimeline } from "./Timeline";
 import { VenueMap } from "./VenueMap";
 import {
   ArchGarland,
@@ -208,18 +209,21 @@ export function Invitation() {
                     }
                   />
                 </Reveal>
-                {events.map((event, index) => (
-                  <Reveal
-                    key={event.id}
-                    delay={index * 100}
-                    from={index % 2 ? "right" : "left"}
-                  >
-                    {index > 0 && (
-                      <GoldDivider className="mx-auto -mt-4 mb-6 w-40 opacity-80" />
-                    )}
-                    <EventCard event={event} index={index} />
-                  </Reveal>
-                ))}
+                <EventTimeline>
+                  <div className="space-y-12">
+                    {events.map((event, index) => (
+                      <Reveal
+                        key={event.id}
+                        delay={index * 100}
+                        from={index % 2 ? "right" : "left"}
+                        className="timeline-item"
+                      >
+                        <span className="timeline-node" aria-hidden="true" />
+                        <EventCard event={event} index={index} />
+                      </Reveal>
+                    ))}
+                  </div>
+                </EventTimeline>
               </section>
             </div>
             <section
@@ -386,8 +390,30 @@ function Hero({ name }: { name: string | undefined }) {
           {invitation.hashtag}
         </p>
       </div>
-      <Palace className="relative mx-auto mt-4 w-full max-w-xl" />
+      <TajPhoto />
     </header>
+  );
+}
+
+/** Free Taj Mahal photo (see invitation.tajPhoto), warmed to match the theme. Falls back to the drawing. */
+function TajPhoto() {
+  const [failed, setFailed] = useState(false);
+  if (failed)
+    return <Palace className="relative mx-auto mt-4 w-full max-w-xl" />;
+  return (
+    <figure className="taj-photo">
+      <img
+        src={invitation.tajPhoto.src}
+        alt="The Taj Mahal and its reflecting pool"
+        width={1280}
+        height={842}
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+      <div className="taj-photo-glow" aria-hidden="true" />
+      <RoseCorner className="taj-rose taj-rose-left" />
+      <RoseCorner className="taj-rose taj-rose-right" />
+    </figure>
   );
 }
 
@@ -526,6 +552,27 @@ function Footer() {
       </p>
       <p className="mt-2 text-sm text-[#f1e3c8]">
         Share your moments with our hashtag
+      </p>
+      <p className="mt-10 text-[11px] leading-relaxed text-[#f1e3c8]/70">
+        Taj Mahal photo by{" "}
+        <a
+          className="underline"
+          href={invitation.tajPhoto.sourceUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {invitation.tajPhoto.author}
+        </a>
+        , via Wikimedia Commons,{" "}
+        <a
+          className="underline"
+          href={invitation.tajPhoto.licenseUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {invitation.tajPhoto.license}
+        </a>{" "}
+        (colour-toned).
       </p>
     </footer>
   );

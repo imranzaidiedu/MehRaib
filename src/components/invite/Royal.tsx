@@ -4,6 +4,7 @@
  * Gradient ids are defined once by <RoyalDefs /> and referenced document-wide.
  */
 import type { CSSProperties, ReactNode } from "react";
+import { invitation } from "@/config/invitation";
 
 /* ---------- Shared gradients and patterns (render once) ---------- */
 
@@ -119,6 +120,28 @@ export function RoyalDefs() {
         <linearGradient id="mr-cypress" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#6f8f5e" />
           <stop offset="1" stopColor="#3f5c38" />
+        </linearGradient>
+        <filter id="mr-warm" colorInterpolationFilters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="0.71 0.45 0.11 0 0  0.2 0.88 0.1 0 0  0.16 0.31 0.55 0 0  0 0 0 1 0"
+          />
+        </filter>
+        <linearGradient id="mr-door-haze" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fffaf0" stopOpacity="0.96" />
+          <stop offset="0.43" stopColor="#fdf0d2" stopOpacity="1" />
+          <stop offset="0.56" stopColor="#fdf0d2" stopOpacity="0.4" />
+          <stop offset="0.7" stopColor="#fdf0d2" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="mr-car-body" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#e9dcc4" />
+          <stop offset="0.35" stopColor="#fffdf7" />
+          <stop offset="0.7" stopColor="#f7eedd" />
+          <stop offset="1" stopColor="#dccab0" />
+        </linearGradient>
+        <linearGradient id="mr-car-glass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#5d5560" />
+          <stop offset="1" stopColor="#2f2a33" />
         </linearGradient>
         <pattern
           id="mr-jaali"
@@ -910,16 +933,21 @@ export function DoorArch() {
       />
       <g className="door-light">
         <path d={opening} fill="url(#mr-light)" />
-        <svg
-          x="56"
-          y="384"
-          width="288"
-          height="173"
-          viewBox="0 0 400 240"
-          opacity="0.95"
-        >
-          <PalaceArt />
-        </svg>
+        <clipPath id="mr-door-clip">
+          <path d={opening} />
+        </clipPath>
+        <g clipPath="url(#mr-door-clip)">
+          <image
+            href={invitation.tajPhoto.src}
+            x="-60"
+            y="292"
+            width="520"
+            height="342"
+            preserveAspectRatio="xMidYMid slice"
+            filter="url(#mr-warm)"
+          />
+          <path d={opening} fill="url(#mr-door-haze)" />
+        </g>
         <path
           d="M50 620V560C120 548 280 548 350 560V620Z"
           fill="#9db48a"
@@ -1042,6 +1070,142 @@ export function Bow() {
         stroke="#c9a24f"
         strokeWidth="1"
       />
+    </svg>
+  );
+}
+
+/* ---------- Vintage wedding car, seen from above (drawn facing up) ---------- */
+
+export function WeddingCar({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 40 84"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* trailing ribbons */}
+      <path
+        className="car-ribbon"
+        d="M15 76c-2 3 1 5-1 8M25 76c2 3-1 5 1 8"
+        stroke="#7a2636"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      {/* wheels */}
+      {[
+        [2.5, 12],
+        [32.5, 12],
+        [2.5, 54],
+        [32.5, 54],
+      ].map(([x, y]) => (
+        <rect
+          key={`${x}-${y}`}
+          x={x}
+          y={y}
+          width="5"
+          height="13"
+          rx="2"
+          fill="#3a2a24"
+        />
+      ))}
+      {/* body */}
+      <path
+        d="M20 2C29 2 33 5 33.5 12 34 22 34 50 33.5 66 33 74 29 77 20 77S7 74 6.5 66C6 50 6 22 6.5 12 7 5 11 2 20 2Z"
+        fill="url(#mr-car-body)"
+        stroke="#c9a24f"
+        strokeWidth="1"
+      />
+      <path d="M20 4V28" stroke="#c9a24f" strokeWidth="0.5" opacity="0.8" />
+      <path
+        d="M9 9C9 6 12 4 15 4M31 9C31 6 28 4 25 4"
+        stroke="#c9a24f"
+        strokeWidth="0.6"
+      />
+      {/* headlights, mirrors, tail lights */}
+      <circle cx="11.5" cy="4.6" r="1.6" fill="url(#mr-gold)" />
+      <circle cx="28.5" cy="4.6" r="1.6" fill="url(#mr-gold)" />
+      <ellipse
+        cx="4.6"
+        cy="31"
+        rx="1.8"
+        ry="1.2"
+        fill="#e9dcc4"
+        stroke="#c9a24f"
+        strokeWidth="0.5"
+      />
+      <ellipse
+        cx="35.4"
+        cy="31"
+        rx="1.8"
+        ry="1.2"
+        fill="#e9dcc4"
+        stroke="#c9a24f"
+        strokeWidth="0.5"
+      />
+      <rect x="9.5" y="74.5" width="4" height="1.6" rx="0.8" fill="#8e2436" />
+      <rect x="26.5" y="74.5" width="4" height="1.6" rx="0.8" fill="#8e2436" />
+      {/* windscreen, roof, rear window */}
+      <path
+        d="M10 39L12 30.5H28L30 39Z"
+        fill="url(#mr-car-glass)"
+        stroke="#c9a24f"
+        strokeWidth="0.6"
+      />
+      <path d="M13 32L19 31.5" stroke="#fff" strokeWidth="0.6" opacity="0.35" />
+      <rect
+        x="10"
+        y="39"
+        width="20"
+        height="17"
+        rx="2.5"
+        fill="#f4eadb"
+        stroke="#c9a24f"
+        strokeWidth="0.6"
+      />
+      <path d="M12 47.5H28" stroke="#e2d2b6" strokeWidth="0.6" />
+      <path
+        d="M11 56H29L27 62H13Z"
+        fill="url(#mr-car-glass)"
+        stroke="#c9a24f"
+        strokeWidth="0.6"
+      />
+      <rect
+        x="15"
+        y="67"
+        width="10"
+        height="4.2"
+        rx="1"
+        fill="#fffaf1"
+        stroke="#c9a24f"
+        strokeWidth="0.4"
+      />
+      <path
+        d="M16.5 69.1H23.5"
+        stroke="#7a2636"
+        strokeWidth="0.6"
+        strokeDasharray="1 0.6"
+      />
+      {/* wedding ribbon from the mirrors to a bow on the bonnet */}
+      <path
+        d="M5.5 31L20 9M34.5 31L20 9"
+        stroke="#7a2636"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M20 9C16 6 13 7 14 9.5 15 11.5 18 10.5 20 9ZM20 9C24 6 27 7 26 9.5 25 11.5 22 10.5 20 9Z"
+        fill="#8e3445"
+        stroke="#c9a24f"
+        strokeWidth="0.4"
+      />
+      {/* roses on the bonnet */}
+      <Leaf x={13} y={19} rot={200} s={0.32} />
+      <Leaf x={27} y={19} rot={-20} s={0.32} />
+      <Leaf x={20} y={23} rot={90} s={0.3} />
+      <Rose x={16} y={18} s={0.36} deep />
+      <Rose x={24} y={18} s={0.36} deep />
+      <Rose x={20} y={17} s={0.46} />
     </svg>
   );
 }

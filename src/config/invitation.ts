@@ -28,7 +28,20 @@ export const invitation = {
   sheetId: "1Q3yAgLNuIk8Rvs-YWpqs1iklvADb8OKR0v2C1-vfZvU",
   sheetName: "Invitation",
   /** Google Apps Script web-app URL that records RSVPs (see docs/rsvp-apps-script.gs). */
-  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbwSAHXtjAHaLkldw6M2RhCmc1g4t2Qo-UfIfUrytiLgcYr2ATUd1m-o9DDreh3vubHi3g/exec",
+  /**
+   * Free photo used for the Taj Mahal: "Taj Mahal (Edited)" by Yann, edited by Jim Carter,
+   * CC BY-SA 4.0, via Wikimedia Commons. Credited in the footer; shown colour-toned.
+   */
+  tajPhoto: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg",
+    author: "Yann, edited by Jim Carter",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  rsvpEndpoint:
+    "https://script.google.com/macros/s/AKfycbwSAHXtjAHaLkldw6M2RhCmc1g4t2Qo-UfIfUrytiLgcYr2ATUd1m-o9DDreh3vubHi3g/exec",
   events: [
     {
       id: "nikah",
@@ -54,9 +67,13 @@ export const invitation = {
       durationHours: 4,
       dateLabel: "Friday, 25 December 2026",
       timeLabel: "6:30 PM",
-      venue: "Playground Rehmania Masjid, Y-Block, New Multan, Multan, Pakistan",
+      venue:
+        "Playground Rehmania Masjid, Y-Block, New Multan, Multan, Pakistan",
       coordinates: { lat: 30.199433, lng: 71.5137032 },
-      dressCode: { girls: "Mukesh work dresses", boys: "White kameez shalwar with a brown shawl" },
+      dressCode: {
+        girls: "Mukesh work dresses",
+        boys: "White kameez shalwar with a brown shawl",
+      },
       mapsUrl: "https://maps.app.goo.gl/kytW8YfgHQqkkCKV9",
     },
     {
@@ -67,7 +84,8 @@ export const invitation = {
       durationHours: 4,
       dateLabel: "Sunday, 27 December 2026",
       timeLabel: "1:00 PM",
-      venue: "Green Land Farmhouse and Banquet Hall, MPS Road, Dhabdwala, Multan, Pakistan",
+      venue:
+        "Green Land Farmhouse and Banquet Hall, MPS Road, Dhabdwala, Multan, Pakistan",
       coordinates: { lat: 30.2489945, lng: 71.5018491 },
       dressCode: { girls: "Maxi dress", boys: "3 piece suit" },
       mapsUrl: "https://maps.app.goo.gl/yLdzQjSowU36X5zq7",

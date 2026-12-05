@@ -267,8 +267,11 @@ function Cover({
       <FallingPetals className="cover-petals" />
       <div className="cover-stage">
         <header className="cover-title">
-          <p className="font-urdu text-2xl text-gold" lang="ar">
-            بِسْمِ ٱللَّٰهِ
+          <p
+            className="font-urdu text-2xl leading-relaxed text-gold sm:text-3xl"
+            lang="ar"
+          >
+            بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
           </p>
           <p className="mt-1 font-royal text-[10px] uppercase tracking-[0.4em] text-muted-foreground">
             The wedding celebrations of

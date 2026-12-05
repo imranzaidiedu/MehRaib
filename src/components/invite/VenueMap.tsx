@@ -50,7 +50,7 @@ export function VenueMap({ events }: { events: WeddingEvent[] }) {
   }, [events]);
 
   return (
-    <section id="venue-map" className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-elegant">
+    <section id="venue-map" className="flex h-full flex-col overflow-hidden royal-card shadow-elegant">
       <div className="p-6 text-center sm:p-8">
         <p className="text-xs uppercase tracking-[0.35em] text-secondary">Find your way</p>
         <h2 className="mt-2 font-script text-5xl leading-tight text-gold">Venue map</h2>

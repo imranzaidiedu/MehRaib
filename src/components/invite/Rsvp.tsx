@@ -35,7 +35,7 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
 
   if (status === "done") {
     return (
-      <section className="flex h-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-8 text-center shadow-elegant" aria-live="polite">
+      <section className="flex h-full flex-col items-center justify-center royal-card p-8 text-center shadow-elegant" aria-live="polite">
         <p className="font-urdu text-3xl text-secondary" lang="ur">جزاک اللہ خیر</p>
         <h2 className="mt-3 font-script text-5xl text-gold">JazakAllah Khair</h2>
         <p className="mt-3 text-lg text-muted-foreground">Your response has been received. We can't wait to celebrate with you.</p>
@@ -44,7 +44,7 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
   }
 
   return (
-    <section id="rsvp" className="h-full rounded-2xl border border-border bg-card p-6 shadow-elegant sm:p-8">
+    <section id="rsvp" className="h-full royal-card p-6 shadow-elegant sm:p-8">
       <div className="text-center">
         <p className="text-xs uppercase tracking-[0.35em] text-secondary">Kindly respond</p>
         <h2 className="mt-2 font-script text-5xl text-gold">RSVP</h2>

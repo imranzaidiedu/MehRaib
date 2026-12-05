@@ -1,0 +1,872 @@
+/**
+ * Original SVG artwork for the royal ivory-and-gold theme: shared gradients, roses,
+ * lanterns, palace, carved doors, satin bow, dividers, scroll rods and falling petals.
+ * Gradient ids are defined once by <RoyalDefs /> and referenced document-wide.
+ */
+import type { CSSProperties, ReactNode } from "react";
+
+/* ---------- Shared gradients and patterns (render once) ---------- */
+
+export function RoyalDefs() {
+  return (
+    <svg
+      width="0"
+      height="0"
+      style={{ position: "absolute" }}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <radialGradient id="mr-rose" cx="45%" cy="40%" r="65%">
+          <stop offset="0" stopColor="#fde8ea" />
+          <stop offset="0.45" stopColor="#f2b9c0" />
+          <stop offset="0.8" stopColor="#dd8f9a" />
+          <stop offset="1" stopColor="#c3707e" />
+        </radialGradient>
+        <radialGradient id="mr-rose-deep" cx="45%" cy="40%" r="65%">
+          <stop offset="0" stopColor="#f6c9cf" />
+          <stop offset="0.6" stopColor="#d9828f" />
+          <stop offset="1" stopColor="#a9505f" />
+        </radialGradient>
+        <linearGradient id="mr-leaf" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#93ab78" />
+          <stop offset="1" stopColor="#4f7244" />
+        </linearGradient>
+        <linearGradient id="mr-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8a6524" />
+          <stop offset="0.3" stopColor="#c9a24f" />
+          <stop offset="0.5" stopColor="#f3dfa6" />
+          <stop offset="0.7" stopColor="#c9a24f" />
+          <stop offset="1" stopColor="#8a6524" />
+        </linearGradient>
+        <linearGradient id="mr-ivory" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fffdf8" />
+          <stop offset="1" stopColor="#f1e4cd" />
+        </linearGradient>
+        <linearGradient id="mr-door" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#efe1c7" />
+          <stop offset="0.55" stopColor="#fffaf0" />
+          <stop offset="1" stopColor="#f3e6cf" />
+        </linearGradient>
+        <linearGradient id="mr-satin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f3c3ca" />
+          <stop offset="0.3" stopColor="#e3a0aa" />
+          <stop offset="0.5" stopColor="#fbe1e4" />
+          <stop offset="0.72" stopColor="#dc919d" />
+          <stop offset="1" stopColor="#c27583" />
+        </linearGradient>
+        <radialGradient id="mr-light" cx="50%" cy="38%" r="70%">
+          <stop offset="0" stopColor="#fffef8" />
+          <stop offset="0.45" stopColor="#fdf0d2" />
+          <stop offset="1" stopColor="#ecd3a4" />
+        </radialGradient>
+        <radialGradient id="mr-flame" cx="50%" cy="55%" r="60%">
+          <stop offset="0" stopColor="#fff7d9" />
+          <stop offset="0.5" stopColor="#ffd27a" />
+          <stop offset="1" stopColor="#d98b3a" />
+        </radialGradient>
+        <radialGradient id="mr-sun" cx="50%" cy="60%" r="55%">
+          <stop offset="0" stopColor="#fff3d4" stopOpacity="1" />
+          <stop offset="0.55" stopColor="#f6d9c9" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#f6d9c9" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="mr-pool" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#efe3cc" />
+          <stop offset="1" stopColor="#f8f0e3" />
+        </linearGradient>
+        <pattern
+          id="mr-jaali"
+          width="20"
+          height="20"
+          patternUnits="userSpaceOnUse"
+        >
+          <rect width="20" height="20" fill="#f4e9d5" />
+          <path
+            d="M10 1L13 7 19 10 13 13 10 19 7 13 1 10 7 7Z"
+            fill="#fffaf0"
+            stroke="#c8ad7c"
+            strokeWidth="0.6"
+          />
+          <circle
+            cx="10"
+            cy="10"
+            r="2"
+            fill="none"
+            stroke="#c8ad7c"
+            strokeWidth="0.5"
+          />
+          <path
+            d="M0 0l3.5 3.5M20 0l-3.5 3.5M0 20l3.5-3.5M20 20l-3.5-3.5"
+            stroke="#c8ad7c"
+            strokeWidth="0.5"
+          />
+        </pattern>
+      </defs>
+    </svg>
+  );
+}
+
+/* ---------- Roses ---------- */
+
+export function Rose({
+  x,
+  y,
+  s = 1,
+  deep = false,
+  turn = 0,
+}: {
+  x: number;
+  y: number;
+  s?: number;
+  deep?: boolean;
+  turn?: number;
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${s})`}>
+      <circle r="10" fill={deep ? "url(#mr-rose-deep)" : "url(#mr-rose)"} />
+      <path
+        d="M-8 2C-7-6 6-8 8 0 8 6 1 9-4 7"
+        fill="none"
+        stroke="#b25d6c"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M-4 1C-4-4 4-4 4 0 4 3 0 5-1.5 3"
+        fill="none"
+        stroke="#b25d6c"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M-1-0.5c1-2 3-1 2 1"
+        fill="none"
+        stroke="#a24f5e"
+        strokeWidth="0.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M-9.5 3c2 5 7 7 12 6"
+        fill="none"
+        stroke="#fbe1e4"
+        strokeWidth="0.8"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+    </g>
+  );
+}
+
+export function Leaf({
+  x,
+  y,
+  rot = 0,
+  s = 1,
+}: {
+  x: number;
+  y: number;
+  rot?: number;
+  s?: number;
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <path d="M0 0C5-6 14-7 22 0 14 7 5 6 0 0Z" fill="url(#mr-leaf)" />
+      <path d="M1 0H19" stroke="#e3ecd6" strokeWidth="0.6" opacity="0.7" />
+    </g>
+  );
+}
+
+export function Bud({ x, y, rot = 0 }: { x: number; y: number; rot?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <ellipse rx="3.4" ry="5" fill="url(#mr-rose)" />
+      <path d="M-3 2c1 4 5 4 6 0" fill="#6f8f5e" />
+    </g>
+  );
+}
+
+/** A lush corner cluster, drawn for the top-left corner (mirror with CSS for others). */
+export function RoseCorner({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg
+      className={className}
+      style={style}
+      viewBox="0 0 160 160"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M4 60C30 52 52 30 60 4" stroke="#6f8f5e" strokeWidth="1.6" />
+      <path
+        d="M10 100C28 80 34 60 30 40M100 10C80 28 60 34 40 30"
+        stroke="#6f8f5e"
+        strokeWidth="1.2"
+      />
+      <Leaf x={40} y={52} rot={30} s={1.1} />
+      <Leaf x={52} y={40} rot={60} s={1.1} />
+      <Leaf x={20} y={70} rot={110} />
+      <Leaf x={70} y={20} rot={-20} />
+      <Leaf x={14} y={92} rot={80} s={0.8} />
+      <Leaf x={92} y={14} rot={10} s={0.8} />
+      <Leaf x={58} y={58} rot={45} s={0.9} />
+      <Rose x={30} y={30} s={2.1} />
+      <Rose x={62} y={22} s={1.3} deep turn={40} />
+      <Rose x={22} y={62} s={1.3} deep turn={-30} />
+      <Rose x={52} y={50} s={1.05} turn={90} />
+      <Bud x={92} y={30} rot={70} />
+      <Bud x={30} y={92} rot={-20} />
+      <Bud x={78} y={44} rot={50} />
+    </svg>
+  );
+}
+
+/** A climbing vine with roses, drawn vertically (viewBox 60 x 1200); crops at the bottom. */
+export function RoseVine({
+  className = "",
+  flip = false,
+}: {
+  className?: string;
+  flip?: boolean;
+}) {
+  const roses = [60, 160, 270, 380, 490, 600, 710, 820, 930, 1040, 1150];
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 60 1200"
+      preserveAspectRatio="xMidYMin slice"
+      fill="none"
+      aria-hidden="true"
+      style={flip ? { transform: "scaleX(-1)" } : undefined}
+    >
+      <path
+        d="M20 0C40 50 6 90 26 140S10 230 30 280 8 380 28 430 12 530 26 600 8 690 28 740 10 840 30 890 8 990 28 1040 12 1140 26 1200"
+        stroke="#6f8f5e"
+        strokeWidth="2"
+      />
+      {roses.map((y, i) => (
+        <g key={y}>
+          <Leaf x={24} y={y - 18} rot={i % 2 ? 200 : -20} s={0.9} />
+          <Leaf x={26} y={y + 16} rot={i % 2 ? 20 : 160} s={0.8} />
+          <Rose
+            x={i % 2 ? 18 : 30}
+            y={y}
+            s={i % 3 === 0 ? 1.5 : 1.15}
+            deep={i % 2 === 1}
+            turn={i * 40}
+          />
+          <Bud x={i % 2 ? 40 : 10} y={y + 36} rot={i % 2 ? 30 : -30} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* ---------- Lantern ---------- */
+
+export function Lantern({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg
+      className={className}
+      style={style}
+      viewBox="0 0 60 170"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M30 0V34"
+        stroke="#b08a46"
+        strokeWidth="1.2"
+        strokeDasharray="3 2"
+      />
+      <circle cx="30" cy="36" r="3" stroke="url(#mr-gold)" strokeWidth="1.6" />
+      {/* cap */}
+      <path
+        d="M30 40C27 46 22 48 16 52H44C38 48 33 46 30 40Z"
+        fill="url(#mr-gold)"
+      />
+      <path d="M12 52H48L44 60H16Z" fill="url(#mr-gold)" />
+      {/* glass body */}
+      <path
+        d="M16 60H44L48 74V118L44 128H16L12 118V74Z"
+        fill="url(#mr-flame)"
+        className="lantern-glow"
+      />
+      <path
+        d="M16 60H44L48 74V118L44 128H16L12 118V74Z"
+        stroke="url(#mr-gold)"
+        strokeWidth="2"
+      />
+      {/* arched window frames */}
+      <path
+        d="M20 122V84C20 76 25 72 30 68C35 72 40 76 40 84V122"
+        stroke="url(#mr-gold)"
+        strokeWidth="1.6"
+      />
+      <path d="M30 68V122M20 96H40" stroke="url(#mr-gold)" strokeWidth="0.9" />
+      <path d="M12 74H48M12 118H48" stroke="url(#mr-gold)" strokeWidth="1.4" />
+      {/* base */}
+      <path d="M16 128H44L40 136H20Z" fill="url(#mr-gold)" />
+      <path d="M24 136H36L33 146H27Z" fill="url(#mr-gold)" />
+      <path d="M30 146V160" stroke="#c9a24f" strokeWidth="1.4" />
+      <path
+        d="M30 160C27 163 27 166 30 170 33 166 33 163 30 160Z"
+        fill="#d98f98"
+      />
+    </svg>
+  );
+}
+
+/* ---------- Palace with reflecting pool ---------- */
+
+function Minaret({ x, top, w = 9 }: { x: number; top: number; w?: number }) {
+  return (
+    <g>
+      <rect
+        x={x - w / 2}
+        y={top}
+        width={w}
+        height={160 - top}
+        fill="url(#mr-ivory)"
+        stroke="#c9a24f"
+        strokeWidth="0.8"
+      />
+      <path
+        d={`M${x - w / 2 - 2} ${top + 22}h${w + 4}M${x - w / 2 - 2} ${top + 52}h${w + 4}`}
+        stroke="#c9a24f"
+        strokeWidth="1"
+      />
+      <path
+        d={`M${x - w / 2 - 1} ${top}C${x - w / 2 - 1} ${top - 8} ${x} ${top - 10} ${x} ${top - 16}C${x} ${top - 10} ${x + w / 2 + 1} ${top - 8} ${x + w / 2 + 1} ${top}Z`}
+        fill="url(#mr-ivory)"
+        stroke="#c9a24f"
+        strokeWidth="0.8"
+      />
+      <path d={`M${x} ${top - 16}v-5`} stroke="#c9a24f" strokeWidth="0.8" />
+    </g>
+  );
+}
+
+function Cypress({ x, h = 34 }: { x: number; h?: number }) {
+  return (
+    <path
+      d={`M${x} ${172 - h}C${x + 6} ${172 - h * 0.6} ${x + 6} ${168} ${x} 172C${x - 6} 168 ${x - 6} ${172 - h * 0.6} ${x} ${172 - h}Z`}
+      fill="#5f7d52"
+      opacity="0.85"
+    />
+  );
+}
+
+export function PalaceArt() {
+  return (
+    <g>
+      <ellipse cx="200" cy="96" rx="150" ry="90" fill="url(#mr-sun)" />
+      <Minaret x={70} top={78} w={8} />
+      <Minaret x={330} top={78} w={8} />
+      <Minaret x={104} top={52} />
+      <Minaret x={296} top={52} />
+      {/* wings */}
+      <rect
+        x="118"
+        y="108"
+        width="164"
+        height="52"
+        fill="url(#mr-ivory)"
+        stroke="#c9a24f"
+        strokeWidth="0.9"
+      />
+      <path d="M118 108h164" stroke="#c9a24f" strokeWidth="1.4" />
+      {[134, 152, 248, 266].map((x) => (
+        <path
+          key={x}
+          d={`M${x - 6} 150V128C${x - 6} 122 ${x} 119 ${x} 116C${x} 119 ${x + 6} 122 ${x + 6} 128V150Z`}
+          fill="#efe2cc"
+          stroke="#c9a24f"
+          strokeWidth="0.7"
+        />
+      ))}
+      {/* central iwan */}
+      <rect
+        x="168"
+        y="96"
+        width="64"
+        height="64"
+        fill="url(#mr-ivory)"
+        stroke="#c9a24f"
+        strokeWidth="0.9"
+      />
+      <path
+        d="M184 160V124C184 112 196 106 200 98C204 106 216 112 216 124V160Z"
+        fill="#ead9bc"
+        stroke="#c9a24f"
+        strokeWidth="0.9"
+      />
+      {/* drum and main dome */}
+      <rect
+        x="174"
+        y="84"
+        width="52"
+        height="12"
+        fill="url(#mr-ivory)"
+        stroke="#c9a24f"
+        strokeWidth="0.8"
+      />
+      <path
+        d="M170 86C164 62 188 50 200 30C212 50 236 62 230 86Z"
+        fill="url(#mr-ivory)"
+        stroke="#c9a24f"
+        strokeWidth="1"
+      />
+      <path d="M200 30V16" stroke="#c9a24f" strokeWidth="1.2" />
+      <circle cx="200" cy="20" r="2" fill="#c9a24f" />
+      {/* chhatris */}
+      {[146, 254].map((x) => (
+        <g key={x}>
+          <rect
+            x={x - 9}
+            y="96"
+            width="18"
+            height="12"
+            fill="url(#mr-ivory)"
+            stroke="#c9a24f"
+            strokeWidth="0.7"
+          />
+          <path
+            d={`M${x - 11} 97C${x - 11} 88 ${x} 84 ${x} 78C${x} 84 ${x + 11} 88 ${x + 11} 97Z`}
+            fill="url(#mr-ivory)"
+            stroke="#c9a24f"
+            strokeWidth="0.8"
+          />
+        </g>
+      ))}
+      {/* plinth, pool and reflection */}
+      <rect
+        x="40"
+        y="160"
+        width="320"
+        height="8"
+        fill="#efe2cc"
+        stroke="#c9a24f"
+        strokeWidth="0.8"
+      />
+      <rect
+        x="150"
+        y="168"
+        width="100"
+        height="32"
+        fill="url(#mr-pool)"
+        stroke="#c9a24f"
+        strokeWidth="0.6"
+      />
+      <g opacity="0.18" transform="translate(0 336) scale(1 -1)">
+        <path
+          d="M170 168C164 144 188 132 200 112C212 132 236 144 230 168Z"
+          fill="#c9a24f"
+        />
+      </g>
+      {[60, 84, 128, 272, 316, 340].map((x, i) => (
+        <Cypress key={x} x={x} h={i % 2 ? 28 : 36} />
+      ))}
+    </g>
+  );
+}
+
+export function Palace({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 400 200"
+      fill="none"
+      aria-hidden="true"
+    >
+      <PalaceArt />
+    </svg>
+  );
+}
+
+/* ---------- Carved palace doors (cover) ---------- */
+
+const LEAF = "M0 560V180C0 118 56 92 98 66C128 47 144 26 150 0V560Z";
+const LEAF_JAALI = "M16 410V192C16 138 66 114 106 88C130 72 142 56 146 38V410Z";
+
+export function DoorLeaf({ mirrored = false }: { mirrored?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 150 560"
+      className="block h-full w-full overflow-visible"
+      style={mirrored ? { transform: "scaleX(-1)" } : undefined}
+      aria-hidden="true"
+    >
+      <path
+        d={LEAF}
+        fill="url(#mr-door)"
+        stroke="url(#mr-gold)"
+        strokeWidth="3"
+      />
+      <path
+        d={LEAF_JAALI}
+        fill="url(#mr-jaali)"
+        stroke="#c9a24f"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M24 402V196C24 146 70 124 108 98C128 84 138 70 142 56"
+        fill="none"
+        stroke="#e8d6b4"
+        strokeWidth="1"
+      />
+      <rect
+        x="18"
+        y="426"
+        width="114"
+        height="118"
+        rx="6"
+        fill="none"
+        stroke="#c9a24f"
+        strokeWidth="1.4"
+      />
+      <rect
+        x="28"
+        y="436"
+        width="94"
+        height="98"
+        rx="4"
+        fill="url(#mr-jaali)"
+        stroke="#d9c39a"
+        strokeWidth="1"
+      />
+      <circle
+        cx="75"
+        cy="485"
+        r="14"
+        fill="#fffaf0"
+        stroke="#c9a24f"
+        strokeWidth="1.2"
+      />
+      <Rose x={75} y={485} s={0.9} />
+      {/* satin ribbon half (moves with the door) */}
+      <rect x="0" y="286" width="150" height="26" fill="url(#mr-satin)" />
+      <path
+        d="M0 287H150M0 311H150"
+        stroke="#c27583"
+        strokeWidth="0.8"
+        opacity="0.6"
+      />
+      {/* handle */}
+      <circle
+        cx="134"
+        cy="362"
+        r="7.5"
+        fill="none"
+        stroke="url(#mr-gold)"
+        strokeWidth="2.6"
+      />
+      <circle cx="134" cy="352" r="2.6" fill="url(#mr-gold)" />
+      <path d="M149 0V560" stroke="#d6bf92" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+/** Arch frame around the doors, with the light and palace that appear when they open. */
+export function DoorArch() {
+  const opening =
+    "M50 620V240C50 178 106 152 148 126C178 107 194 86 200 60C206 86 222 107 252 126C294 152 350 178 350 240V620Z";
+  return (
+    <svg
+      className="door-arch"
+      viewBox="0 0 400 640"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 640V230H24V640ZM376 640V230H400V640Z"
+        fill="url(#mr-ivory)"
+        stroke="#c9a24f"
+        strokeWidth="1.2"
+      />
+      <path d="M-4 222H28V234H-4ZM372 222H404V234H372Z" fill="url(#mr-gold)" />
+      <path
+        d="M24 640V236C24 160 92 132 136 104C170 82 191 56 200 26C209 56 230 82 264 104C308 132 376 160 376 236V640Z"
+        fill="url(#mr-ivory)"
+        stroke="url(#mr-gold)"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M37 640V238C37 169 99 142 142 115C174 95 192 71 200 43C208 71 226 95 258 115C301 142 363 169 363 238V640"
+        stroke="#c9a24f"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeDasharray="0 9"
+      />
+      <g className="door-light">
+        <path d={opening} fill="url(#mr-light)" />
+        <svg
+          x="60"
+          y="420"
+          width="280"
+          height="140"
+          viewBox="0 0 400 200"
+          opacity="0.9"
+        >
+          <PalaceArt />
+        </svg>
+        <path
+          d="M50 620V560C120 548 280 548 350 560V620Z"
+          fill="#9db48a"
+          opacity="0.5"
+        />
+      </g>
+      <path d={opening} stroke="url(#mr-gold)" strokeWidth="2.5" />
+      <path
+        d="M190 28C190 16 200 12 200 0C200 12 210 16 210 28Z"
+        fill="url(#mr-gold)"
+      />
+    </svg>
+  );
+}
+
+/** Roses draped over the arch (drawn in the arch's 400 x 640 space). */
+export function ArchGarland() {
+  return (
+    <svg
+      className="door-garland"
+      viewBox="0 0 400 640"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M40 240C60 160 130 130 170 80M360 240C340 160 270 130 230 80"
+        stroke="#6f8f5e"
+        strokeWidth="2"
+      />
+      {[
+        [196, 34, 2.3, 0],
+        [170, 56, 1.6, 1],
+        [228, 52, 1.7, 1],
+        [140, 96, 1.5, 0],
+        [262, 98, 1.5, 0],
+        [100, 126, 1.3, 1],
+        [300, 128, 1.3, 1],
+        [58, 176, 1.5, 0],
+        [342, 178, 1.5, 0],
+        [30, 236, 1.8, 1],
+        [370, 238, 1.8, 1],
+      ].map(([x, y, s, deep], i) => (
+        <g key={i}>
+          <Leaf x={x! - 4} y={y! + 10} rot={i % 2 ? 140 : 30} s={0.9} />
+          <Leaf x={x! + 4} y={y! - 8} rot={i % 2 ? -40 : -150} s={0.8} />
+          <Rose x={x!} y={y!} s={s!} deep={deep === 1} turn={i * 33} />
+        </g>
+      ))}
+      <Bud x={214} y={20} rot={30} />
+      <Bud x={182} y={22} rot={-30} />
+      {[300, 360, 420, 480, 540].map((y, i) => (
+        <g key={y}>
+          <Rose
+            x={i % 2 ? 18 : 10}
+            y={y}
+            s={1.2}
+            deep={i % 2 === 0}
+            turn={i * 50}
+          />
+          <Rose
+            x={i % 2 ? 382 : 390}
+            y={y + 20}
+            s={1.2}
+            deep={i % 2 === 1}
+            turn={i * 50}
+          />
+          <Leaf x={14} y={y + 18} rot={70} s={0.8} />
+          <Leaf x={386} y={y + 38} rot={110} s={0.8} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function Bow() {
+  return (
+    <svg
+      viewBox="0 0 140 120"
+      className="block h-full w-full overflow-visible"
+      aria-hidden="true"
+    >
+      <path
+        d="M70 52C52 22 18 14 10 30 4 44 20 66 70 60Z"
+        fill="url(#mr-satin)"
+        stroke="#c27583"
+        strokeWidth="1"
+      />
+      <path
+        d="M70 52C88 22 122 14 130 30 136 44 120 66 70 60Z"
+        fill="url(#mr-satin)"
+        stroke="#c27583"
+        strokeWidth="1"
+      />
+      <path
+        d="M24 32C34 30 52 40 64 52M116 32C106 30 88 40 76 52"
+        stroke="#fbe1e4"
+        strokeWidth="1.4"
+        fill="none"
+        opacity="0.8"
+      />
+      <path
+        d="M64 60C58 78 50 98 40 116L54 112 60 120C64 100 68 80 70 62Z"
+        fill="url(#mr-satin)"
+        stroke="#c27583"
+        strokeWidth="1"
+      />
+      <path
+        d="M76 60C82 78 90 98 100 116L86 112 80 120C76 100 72 80 70 62Z"
+        fill="url(#mr-satin)"
+        stroke="#c27583"
+        strokeWidth="1"
+      />
+      <rect
+        x="61"
+        y="46"
+        width="18"
+        height="18"
+        rx="6"
+        fill="url(#mr-satin)"
+        stroke="#c27583"
+        strokeWidth="1"
+      />
+    </svg>
+  );
+}
+
+/* ---------- Dove ---------- */
+
+export function Dove({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg
+      className={className}
+      style={style}
+      viewBox="0 0 64 40"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 24C12 20 20 20 26 23 29 15 36 6 50 3 43 10 40 16 39 22 46 21 54 22 60 26 51 27 44 28 38 28 34 33 24 35 14 31 10 29 6 27 4 24Z"
+        fill="#fffdf8"
+        stroke="#c9a24f"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+      <circle cx="9" cy="25" r="0.9" fill="#6b2433" />
+      <path d="M4 24l-3 1 3 1" fill="#d9a46a" />
+    </svg>
+  );
+}
+
+/* ---------- Dividers, scroll rods, valance ---------- */
+
+export function GoldDivider({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 240 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M4 12H94M146 12H236" stroke="url(#mr-gold)" strokeWidth="1.2" />
+      <path
+        d="M94 12C102 4 110 4 114 12 110 20 102 20 94 12ZM146 12C138 4 130 4 126 12 130 20 138 20 146 12Z"
+        stroke="#c9a24f"
+        strokeWidth="1"
+      />
+      <path d="M120 2L127 12 120 22 113 12Z" fill="url(#mr-gold)" />
+      <circle cx="120" cy="12" r="2" fill="#fffaf0" />
+      <circle cx="4" cy="12" r="2" fill="#c9a24f" />
+      <circle cx="236" cy="12" r="2" fill="#c9a24f" />
+    </svg>
+  );
+}
+
+export function ScrollRod({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 400 28"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect x="14" y="6" width="372" height="16" rx="8" fill="url(#mr-gold)" />
+      <path d="M20 10H380" stroke="#fbeec8" strokeWidth="1.4" opacity="0.8" />
+      <ellipse cx="10" cy="14" rx="10" ry="12" fill="url(#mr-gold)" />
+      <ellipse cx="390" cy="14" rx="10" ry="12" fill="url(#mr-gold)" />
+    </svg>
+  );
+}
+
+/** Parchment card with gold rods top and bottom. */
+export function ScrollCard({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`relative px-2 ${className}`}>
+      <ScrollRod className="relative z-10 block h-6 w-full" />
+      <div className="scroll-paper -my-3 px-6 py-10 sm:px-10">{children}</div>
+      <ScrollRod className="relative z-10 block h-6 w-full" />
+    </div>
+  );
+}
+
+export function Valance({ className = "" }: { className?: string }) {
+  return <div className={`valance ${className}`} aria-hidden="true" />;
+}
+
+/* ---------- Falling rose petals ---------- */
+
+const petals = Array.from({ length: 14 }, (_, i) => ({
+  left: (i * 37 + 11) % 100,
+  size: 10 + ((i * 7) % 9),
+  duration: 11 + ((i * 5) % 8),
+  delay: -((i * 3.7) % 16),
+  sway: 30 + ((i * 13) % 50),
+  hue: i % 3,
+}));
+
+export function FallingPetals({ className = "" }: { className?: string }) {
+  return (
+    <div className={`falling-petals ${className}`} aria-hidden="true">
+      {petals.map((p, i) => (
+        <span
+          key={i}
+          className={`petal petal-${p.hue}`}
+          style={
+            {
+              left: `${p.left}%`,
+              width: `${p.size}px`,
+              height: `${p.size * 0.8}px`,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`,
+              "--sway": `${p.sway}px`,
+            } as CSSProperties
+          }
+        />
+      ))}
+    </div>
+  );
+}

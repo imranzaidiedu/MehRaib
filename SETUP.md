@@ -149,7 +149,7 @@ A guest link then looks like:
 ### Build manually for another static host
 ```bash
 BASE_PATH=/ bun run build     # or BASE_PATH=/repo-name/
-# Upload the contents of dist/client/
+# Upload the contents of .output/public/
 ```
 
 ## 11. Test before sharing

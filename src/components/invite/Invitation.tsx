@@ -38,8 +38,8 @@ import {
 } from "./Royal";
 
 const allIds = invitation.events.map((event) => event.id);
-/** Save the Date always reveals the Wedding (Shalima) date, whichever events a link shows. */
-const saveTheDateEvent =
+/** Save the Date and the countdown always use the Wedding (Shalima) date, whichever events a link shows. */
+const weddingEvent =
   invitation.events.find((event) => event.id === "wedding") ??
   invitation.events[0]!;
 const asset = (path: string) =>
@@ -95,7 +95,6 @@ export function Invitation() {
     const ids = eventIds.length ? eventIds : allIds;
     return invitation.events.filter((event) => ids.includes(event.id));
   }, [eventIds]);
-  const firstEvent = events[0] ?? invitation.events[0]!;
 
   const toggleMusic = () => {
     const element = audio.current;
@@ -182,7 +181,7 @@ export function Invitation() {
                   </p>
                 </Reveal>
                 <Reveal delay={120}>
-                  <ScratchReveal event={saveTheDateEvent} />
+                  <ScratchReveal event={weddingEvent} />
                 </Reveal>
               </section>
 
@@ -193,9 +192,9 @@ export function Invitation() {
                       Counting the moments
                     </p>
                     <p className="mt-1 font-royal text-sm uppercase tracking-[0.3em] text-primary">
-                      until the {firstEvent.name}
+                      until the {weddingEvent.name}
                     </p>
-                    <Countdown target={firstEvent.start} />
+                    <Countdown target={weddingEvent.start} />
                   </div>
                 </ScrollCard>
               </Reveal>

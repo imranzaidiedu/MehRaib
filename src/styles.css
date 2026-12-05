@@ -120,6 +120,8 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Gold is painted only inside the box, so give tall script swashes room. */
+  padding-block: 0.15em;
   animation: gold-shimmer 7s linear infinite;
 }
 @utility bg-gold {

@@ -37,7 +37,7 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
     return (
       <section className="flex h-full flex-col items-center justify-center royal-card p-8 text-center shadow-elegant" aria-live="polite">
         <p className="font-urdu text-3xl text-secondary" lang="ur">جزاک اللہ خیر</p>
-        <h2 className="mt-3 font-script text-5xl text-gold">JazakAllah Khair</h2>
+        <h2 className="mt-3 font-script text-5xl leading-tight text-gold">JazakAllah Khair</h2>
         <p className="mt-3 text-lg text-muted-foreground">Your response has been received. We can't wait to celebrate with you.</p>
       </section>
     );
@@ -47,7 +47,7 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
     <section id="rsvp" className="h-full royal-card p-6 shadow-elegant sm:p-8">
       <div className="text-center">
         <p className="text-xs uppercase tracking-[0.35em] text-secondary">Kindly respond</p>
-        <h2 className="mt-2 font-script text-5xl text-gold">RSVP</h2>
+        <h2 className="mt-2 font-script text-5xl leading-tight text-gold">RSVP</h2>
       </div>
       <form onSubmit={submit} className="mt-7 space-y-5">
         <label className="block">

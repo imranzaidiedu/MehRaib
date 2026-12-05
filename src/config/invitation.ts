@@ -28,7 +28,7 @@ export const invitation = {
   sheetId: "1Q3yAgLNuIk8Rvs-YWpqs1iklvADb8OKR0v2C1-vfZvU",
   sheetName: "Invitation",
   /** Google Apps Script web-app URL that records RSVPs (see docs/rsvp-apps-script.gs). */
-  rsvpEndpoint: "",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbwSAHXtjAHaLkldw6M2RhCmc1g4t2Qo-UfIfUrytiLgcYr2ATUd1m-o9DDreh3vubHi3g/exec",
   events: [
     {
       id: "nikah",

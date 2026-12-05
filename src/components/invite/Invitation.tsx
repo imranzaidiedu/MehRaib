@@ -1,94 +1,117 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarPlus, MapPin, Music, Pause, Shirt } from "lucide-react";
 import { invitation, type EventId, type WeddingEvent } from "@/config/invitation";
-import { fetchGuests, findGuest, parseEventsParam } from "@/lib/guests";
+import { fetchInvitationGuests, findGuest, parseEventsParam, parseEventValue, type Guest } from "@/lib/guests";
 import { googleCalendarUrl, icsFile } from "@/lib/calendar";
+import { celebrate } from "@/lib/confetti";
 import { Rsvp } from "./Rsvp";
+import { Reveal, ScrollAmbience } from "./Motion";
+import { VenueMap } from "./VenueMap";
 
-const allIds = invitation.events.map((e) => e.id);
-const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, "")}`;
+const allIds = invitation.events.map((event) => event.id);
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
-interface Invitee {
-  name: string;
-  seats: Partial<Record<EventId, number>>;
+interface InviteeState {
+  invitee: Guest | null;
+  loading: boolean;
+  eventIds: EventId[];
 }
 
-function useInvitee() {
-  const [state, setState] = useState<{ invitee: Invitee | null; loading: boolean }>({ invitee: null, loading: true });
+function useInvitee(): InviteeState {
+  const [state, setState] = useState<InviteeState>({ invitee: null, loading: true, eventIds: [] });
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    const name = q.get("guest") ?? q.get("name") ?? "";
-    const manual = parseEventsParam(q.get("events"), allIds);
-    if (manual.length || !name) {
-      setState({
-        invitee: name ? { name, seats: Object.fromEntries(manual.map((id) => [id, 0])) } : null,
-        loading: false,
-      });
+    const query = new URLSearchParams(window.location.search);
+    const name = query.get("guest") ?? query.get("name") ?? "";
+    const manual = parseEventsParam(query.get("events"), allIds);
+    const grouped = parseEventValue(query.get("value"), allIds);
+    const eventIds = manual.length ? manual : grouped;
+    const finish = (invitee: Guest | null) => setState({ invitee, loading: false, eventIds });
+
+    if (!name) {
+      finish(null);
       return;
     }
-    fetchGuests(invitation.sheetId, invitation.sheetNameColumn, invitation.sheetColumns)
-      .then((gs) => setState({ invitee: findGuest(gs, name) ?? { name, seats: {} }, loading: false }))
-      .catch(() => setState({ invitee: { name, seats: {} }, loading: false }));
+    fetchInvitationGuests(invitation.sheetId, invitation.sheetName)
+      .then((guests) => finish(findGuest(guests, name) ?? { name }))
+      .catch(() => finish({ name }));
   }, []);
   return state;
 }
 
 export function Invitation() {
-  const { invitee, loading } = useInvitee();
+  const { invitee, loading, eventIds } = useInvitee();
   const [opened, setOpened] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [hasMusic, setHasMusic] = useState(true);
   const audio = useRef<HTMLAudioElement>(null);
 
-  // Invited events: explicit list from sheet/URL; a guest not found (or no guest) sees all.
+  // ?events= remains the custom override; otherwise ?value=1|2|3 selects a group.
   const events = useMemo<WeddingEvent[]>(() => {
-    const ids = invitee ? (Object.keys(invitee.seats) as EventId[]) : [];
-    return ids.length ? invitation.events.filter((e) => ids.includes(e.id)) : invitation.events;
-  }, [invitee]);
+    const ids = eventIds.length ? eventIds : allIds;
+    return invitation.events.filter((event) => ids.includes(event.id));
+  }, [eventIds]);
 
   const toggleMusic = () => {
-    const a = audio.current;
-    if (!a) return;
-    if (a.paused) a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-    else { a.pause(); setPlaying(false); }
+    const element = audio.current;
+    if (!element) return;
+    if (element.paused) element.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    else { element.pause(); setPlaying(false); }
   };
 
   const open = () => {
     setOpened(true);
+    void celebrate();
     audio.current?.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   };
 
   return (
-    <div className="min-h-screen bg-background pattern-bg text-foreground">
+    <div className="min-h-screen overflow-x-clip bg-background pattern-bg text-foreground">
       <audio ref={audio} src={asset(invitation.musicUrl)} loop preload="none" onError={() => setHasMusic(false)} />
 
       {!opened && <Cover name={invitee?.name} loading={loading} onOpen={open} />}
 
-      {opened && hasMusic && (
-        <button
-          onClick={toggleMusic}
-          aria-label={playing ? "Pause music" : "Play music"}
-          className="fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-full bg-gold text-primary-foreground shadow-elegant"
-        >
-          {playing ? <Pause className="size-5" /> : <Music className="size-5" />}
-        </button>
+      {opened && (
+        <>
+          <ScrollAmbience />
+          {hasMusic && (
+            <button
+              onClick={toggleMusic}
+              aria-label={playing ? "Pause music" : "Play music"}
+              className="fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-elegant transition-transform hover:scale-105"
+            >
+              {playing ? <Pause className="size-5" /> : <Music className="size-5" />}
+            </button>
+          )}
+          <main className="relative z-10 mx-auto max-w-6xl px-5 pb-24">
+            <div className="mx-auto max-w-3xl">
+              <Hero name={invitee?.name} />
+              <Reveal><Countdown target={events[0]?.start ?? invitation.events[0]!.start} /></Reveal>
+              <section className="space-y-8 py-12" aria-label="Events">
+                <Reveal>
+                  <SectionTitle eyebrow="Celebrations" title={events.length > 1 ? "Join us for" : "You're invited to"} />
+                </Reveal>
+                {events.map((event, index) => (
+                  <Reveal key={event.id} delay={index * 100} from={index % 2 ? "right" : "left"}>
+                    <EventCard event={event} />
+                  </Reveal>
+                ))}
+              </section>
+            </div>
+            <section className="grid items-stretch gap-8 lg:grid-cols-2" aria-label="RSVP and venue map">
+              <Reveal from="left" className="h-full">
+                <Rsvp events={events} guestName={invitee?.name ?? ""} />
+              </Reveal>
+              <Reveal from="right" delay={120} className="h-full">
+                <VenueMap events={events} />
+              </Reveal>
+            </section>
+            <footer className="pt-16 text-center">
+              <p className="font-script text-4xl text-gold">{invitation.hashtag}</p>
+              <p className="mt-3 text-sm text-muted-foreground">Share your moments with our hashtag</p>
+            </footer>
+          </main>
+        </>
       )}
-
-      <main className="mx-auto max-w-3xl px-5 pb-24">
-        <Hero name={invitee?.name} />
-        <Countdown target={events[0]?.start ?? invitation.events[0]!.start} />
-        <section className="space-y-8 py-12" aria-label="Events">
-          <SectionTitle eyebrow="Celebrations" title={events.length > 1 ? "Join us for" : "You're invited to"} />
-          {events.map((e, i) => (
-            <EventCard key={e.id} event={e} seats={invitee?.seats[e.id]} delay={i * 120} />
-          ))}
-        </section>
-        <Rsvp events={events} guestName={invitee?.name ?? ""} seats={invitee?.seats ?? {}} />
-        <footer className="pt-16 text-center">
-          <p className="font-script text-4xl text-gold">{invitation.hashtag}</p>
-          <p className="mt-3 text-sm text-muted-foreground">Share your moments with our hashtag</p>
-        </footer>
-      </main>
     </div>
   );
 }
@@ -96,20 +119,25 @@ export function Invitation() {
 function Cover({ name, loading, onOpen }: { name: string | undefined; loading: boolean; onOpen: () => void }) {
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-background pattern-bg px-6">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-ivory p-8 text-center text-ivory-foreground shadow-elegant animate-rise">
-        <p className="font-urdu text-2xl" lang="ar">بِسْمِ ٱللَّٰهِ</p>
-        <p className="mt-6 text-xs uppercase tracking-[0.3em]">The Wedding of</p>
-        <h1 className="mt-2 font-script text-5xl leading-tight">Faiz &amp; Laraib</h1>
-        <div className="my-6 h-px bg-primary" />
-        <p className="text-sm italic">Specially invited</p>
-        <p className="mt-1 min-h-8 text-2xl font-semibold">{loading ? "…" : name || "Our Dear Guest"}</p>
-        <button
-          onClick={onOpen}
-          className="mt-8 grid size-24 mx-auto place-items-center rounded-full bg-gold font-script text-3xl text-primary-foreground shadow-elegant transition-transform hover:scale-105"
-        >
-          Open
-        </button>
-        <p className="mt-3 text-xs uppercase tracking-widest">Tap to open the invitation</p>
+      <div className="ambient-piece cover-orbit left-[8%] top-[12%]" aria-hidden="true" />
+      <div className="ambient-piece ambient-piece-green cover-orbit right-[10%] top-[22%]" aria-hidden="true" />
+      <div className="relative w-full max-w-sm rounded-3xl border border-border bg-ivory p-8 text-center text-ivory-foreground shadow-elegant animate-rise">
+        <div className="absolute inset-3 rounded-2xl border border-border" aria-hidden="true" />
+        <div className="relative">
+          <p className="font-urdu text-2xl text-secondary" lang="ar">بِسْمِ ٱللَّٰهِ</p>
+          <p className="mt-6 text-xs uppercase tracking-[0.3em]">The Wedding of</p>
+          <h1 className="mt-2 font-script text-5xl leading-tight text-gold">Faiz &amp; Laraib</h1>
+          <div className="mx-auto my-6 h-px w-32 bg-primary" />
+          <p className="text-sm italic text-muted-foreground">Specially invited</p>
+          <p className="mt-1 min-h-8 text-2xl font-semibold">{loading ? "…" : name || "Our Dear Guest"}</p>
+          <button
+            onClick={onOpen}
+            className="mx-auto mt-8 grid size-24 place-items-center rounded-full bg-gold font-script text-3xl text-primary-foreground shadow-elegant transition-transform hover:rotate-3 hover:scale-105"
+          >
+            Open
+          </button>
+          <p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">Tap to open the invitation</p>
+        </div>
       </div>
     </div>
   );
@@ -118,7 +146,7 @@ function Cover({ name, loading, onOpen }: { name: string | undefined; loading: b
 function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <div className="text-center">
-      <p className="text-xs uppercase tracking-[0.35em] text-primary">{eyebrow}</p>
+      <p className="text-xs uppercase tracking-[0.35em] text-secondary">{eyebrow}</p>
       <h2 className="mt-2 px-4 py-1 font-script text-5xl leading-tight text-gold">{title}</h2>
     </div>
   );
@@ -128,7 +156,7 @@ function Hero({ name }: { name: string | undefined }) {
   const { groom, bride } = invitation;
   return (
     <header className="pt-16 text-center animate-rise">
-      <p className="font-urdu text-3xl text-primary" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <p className="font-urdu text-3xl text-secondary" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
       {name && <p className="mt-8 text-lg italic text-muted-foreground">Dear {name},</p>}
       <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
         With the blessings of Allah, together with our families, we request the honour of your presence at the wedding of
@@ -137,7 +165,7 @@ function Hero({ name }: { name: string | undefined }) {
         <h1 className="font-script text-6xl text-gold sm:text-7xl">{groom.name}</h1>
         <p className="text-sm uppercase tracking-[0.25em] text-muted-foreground">Son of {groom.parents}</p>
       </div>
-      <p className="my-6 font-script text-5xl text-primary">&amp;</p>
+      <p className="my-6 font-script text-5xl text-secondary">&amp;</p>
       <div className="space-y-2">
         <h1 className="font-script text-6xl text-gold sm:text-7xl">{bride.name}</h1>
         <p className="text-sm uppercase tracking-[0.25em] text-muted-foreground">Daughter of {bride.parents}</p>
@@ -151,8 +179,8 @@ function Countdown({ target }: { target: string }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
   }, []);
   const diff = Math.max(0, new Date(target).getTime() - (now ?? 0));
   const parts = [
@@ -163,9 +191,9 @@ function Countdown({ target }: { target: string }) {
   ] as const;
   return (
     <div className="mt-12 grid grid-cols-4 gap-2 sm:gap-4">
-      {parts.map(([label, v]) => (
-        <div key={label} className="rounded-xl border border-border bg-card py-4 text-center">
-          <p className="text-3xl font-semibold text-gold sm:text-4xl">{now === null ? "--" : v}</p>
+      {parts.map(([label, value]) => (
+        <div key={label} className="rounded-xl border border-border bg-card py-4 text-center shadow-elegant">
+          <p className="text-3xl font-semibold text-primary sm:text-4xl">{now === null ? "--" : value}</p>
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground sm:text-xs">{label}</p>
         </div>
       ))}
@@ -173,59 +201,55 @@ function Countdown({ target }: { target: string }) {
   );
 }
 
-function EventCard({ event: e, seats, delay }: { event: WeddingEvent; seats: number | undefined; delay: number }) {
-  const title = `${e.name} — Faiz & Laraib ${invitation.hashtag}`;
+function EventCard({ event }: { event: WeddingEvent }) {
+  const title = `${event.name} — Faiz & Laraib ${invitation.hashtag}`;
   const downloadIcs = () => {
-    const url = URL.createObjectURL(new Blob([icsFile(e, title)], { type: "text/calendar" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${e.id}.ics`;
-    a.click();
+    const url = URL.createObjectURL(new Blob([icsFile(event, title)], { type: "text/calendar" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `${event.id}.ics`;
+    anchor.click();
     URL.revokeObjectURL(url);
   };
   return (
-    <article
-      className="overflow-hidden rounded-2xl border border-border bg-ivory text-ivory-foreground shadow-elegant animate-rise"
-      style={{ animationDelay: `${delay}ms` }}
-    >
+    <article className="overflow-hidden rounded-2xl border border-border bg-ivory text-ivory-foreground shadow-elegant">
       <div className="bg-gold px-6 py-5 text-center text-primary-foreground">
-        <p className="font-urdu text-2xl" lang="ur">{e.urdu}</p>
-        <h3 className="font-script text-5xl">{e.name}</h3>
+        <p className="font-urdu text-2xl" lang="ur">{event.urdu}</p>
+        <h3 className="font-script text-5xl">{event.name}</h3>
       </div>
       <div className="space-y-5 p-6 sm:p-8">
         <div className="text-center">
-          <p className="text-xl font-semibold">{e.dateLabel}</p>
-          <p className="text-lg">{e.timeLabel}</p>
-          {seats ? <p className="mt-2 text-sm italic">Reserved for {seats} {seats === 1 ? "guest" : "guests"}</p> : null}
+          <p className="text-xl font-semibold">{event.dateLabel}</p>
+          <p className="text-lg text-secondary">{event.timeLabel}</p>
         </div>
         <div className="flex gap-3">
-          <MapPin className="mt-1 size-5 shrink-0" />
-          <p className="min-w-0 text-lg">{e.venue}</p>
+          <MapPin className="mt-1 size-5 shrink-0 text-primary" />
+          <p className="min-w-0 text-lg">{event.venue}</p>
         </div>
         <div className="flex gap-3">
-          <Shirt className="mt-1 size-5 shrink-0" />
+          <Shirt className="mt-1 size-5 shrink-0 text-secondary" />
           <div className="min-w-0 space-y-1">
-            <p className="text-xs uppercase tracking-widest">Dress code</p>
-            <p><span className="font-semibold">Girls:</span> {e.dressCode.girls}</p>
-            <p><span className="font-semibold">Boys:</span> {e.dressCode.boys}</p>
+            <p className="text-xs uppercase tracking-widest text-muted-foreground">Dress code</p>
+            <p><span className="font-semibold">Girls:</span> {event.dressCode.girls}</p>
+            <p><span className="font-semibold">Boys:</span> {event.dressCode.boys}</p>
           </div>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <a
-            href={e.mapsUrl}
+            href={event.mapsUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-ivory-foreground px-5 py-3 text-sm font-semibold uppercase tracking-widest text-ivory"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.02]"
           >
             <MapPin className="size-4" /> Get directions
           </a>
           <details className="group relative">
-            <summary className="inline-flex w-full cursor-pointer list-none items-center justify-center gap-2 rounded-full border border-ivory-foreground px-5 py-3 text-sm font-semibold uppercase tracking-widest">
+            <summary className="inline-flex w-full cursor-pointer list-none items-center justify-center gap-2 rounded-full border border-secondary px-5 py-3 text-sm font-semibold uppercase tracking-widest text-secondary">
               <CalendarPlus className="size-4" /> Add to calendar
             </summary>
-            <div className="mt-2 grid gap-2 rounded-xl border border-ivory-foreground/30 p-2 text-sm">
-              <a className="rounded-lg px-3 py-2 hover:bg-ivory-foreground/10" href={googleCalendarUrl(e, title)} target="_blank" rel="noreferrer">Google Calendar</a>
-              <button className="rounded-lg px-3 py-2 text-left hover:bg-ivory-foreground/10" onClick={downloadIcs}>Apple / Outlook (.ics)</button>
+            <div className="mt-2 grid gap-2 rounded-xl border border-border bg-background p-2 text-sm">
+              <a className="rounded-lg px-3 py-2 hover:bg-accent" href={googleCalendarUrl(event, title)} target="_blank" rel="noreferrer">Google Calendar</a>
+              <button className="rounded-lg px-3 py-2 text-left hover:bg-accent" onClick={downloadIcs}>Apple / Outlook (.ics)</button>
             </div>
           </details>
         </div>

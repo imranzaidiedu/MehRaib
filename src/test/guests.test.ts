@@ -1,22 +1,42 @@
-import { describe, expect, it } from "vitest";
-import { findGuest, parseCsv, parseEventsParam, rowsToGuests } from "@/lib/guests";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fetchInvitationGuests, findGuest, invitationRowsToGuests, parseCsv, parseEventsParam, parseEventValue } from "@/lib/guests";
 
-const csv = `"Names","Shalima","Mehndi","Nikah"\n"Imran","4","4","2"\n"Jafar chachu","4","4",""\n"kaka immi","2","",""\n"Nobody","","",""`;
-const cols = { nikah: "Nikah", mehndi: "Mehndi", wedding: "Shalima" } as const;
+const valid = ["nikah", "mehndi", "wedding"] as const;
 
-describe("guest list", () => {
-  const guests = rowsToGuests(parseCsv(csv), "Names", { ...cols });
-  it("invites to all three events with seats", () => {
-    expect(findGuest(guests, "imran")?.seats).toEqual({ nikah: 2, mehndi: 4, wedding: 4 });
+afterEach(() => vi.unstubAllGlobals());
+
+describe("Invitation worksheet guest list", () => {
+  it("reads a headerless single-column list and skips blank rows", () => {
+    const guests = invitationRowsToGuests(parseCsv("Syed Jaffar Abbas with Family\n\nImran Kazmi with Family\n"));
+    expect(guests).toEqual([{ name: "Syed Jaffar Abbas with Family" }, { name: "Imran Kazmi with Family" }]);
+    expect(findGuest(guests, "imran kazmi with family")?.name).toBe("Imran Kazmi with Family");
   });
-  it("blank cell means not invited", () => {
-    expect(findGuest(guests, "Jafar Chachu")?.seats).toEqual({ mehndi: 4, wedding: 4 });
-    expect(findGuest(guests, "kaka immi")?.seats).toEqual({ wedding: 2 });
+
+  it("requests only the Invitation worksheet", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("Imran Kazmi with Family\n"));
+    vi.stubGlobal("fetch", fetchMock);
+    await fetchInvitationGuests("workbook-id", "Invitation");
+    const url = new URL(String(fetchMock.mock.calls[0]?.[0]));
+    expect(url.searchParams.get("sheet")).toBe("Invitation");
+    expect(url.pathname).toBe("/spreadsheets/d/workbook-id/gviz/tq");
   });
-  it("guest with no events is dropped", () => {
-    expect(findGuest(guests, "Nobody")).toBeUndefined();
+});
+
+describe("event filters", () => {
+  it("value 1 shows only Nikah", () => {
+    expect(parseEventValue("1", [...valid])).toEqual(["nikah"]);
+  });
+  it("value 2 shows Mehndi and Wedding", () => {
+    expect(parseEventValue("2", [...valid])).toEqual(["mehndi", "wedding"]);
+  });
+  it("value 3 shows only Wedding", () => {
+    expect(parseEventValue("3", [...valid])).toEqual(["wedding"]);
+  });
+  it("missing or invalid values do not restrict events", () => {
+    expect(parseEventValue(null, [...valid])).toEqual([]);
+    expect(parseEventValue("4", [...valid])).toEqual([]);
   });
   it("events param keeps only known events", () => {
-    expect(parseEventsParam("nikah, Wedding,foo", ["nikah", "mehndi", "wedding"])).toEqual(["nikah", "wedding"]);
+    expect(parseEventsParam("nikah, Wedding,foo", [...valid])).toEqual(["nikah", "wedding"]);
   });
 });

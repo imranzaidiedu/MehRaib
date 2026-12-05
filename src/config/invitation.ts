@@ -11,6 +11,8 @@ export interface WeddingEvent {
   dateLabel: string;
   timeLabel: string;
   venue: string;
+  /** Saved from the venue's Google Maps link; used by the on-page map. */
+  coordinates: { lat: number; lng: number };
   dressCode: { girls: string; boys: string };
   mapsUrl: string;
 }
@@ -22,11 +24,9 @@ export const invitation = {
   city: "Multan",
   /** Drop an audio file in /public and point to it (relative to the site root). */
   musicUrl: "music.mp3",
-  /** Public Google Sheet with the guest list (shared "anyone with the link"). */
+  /** Public Google Sheet; only this worksheet is read for guest names. */
   sheetId: "1Q3yAgLNuIk8Rvs-YWpqs1iklvADb8OKR0v2C1-vfZvU",
-  /** Sheet column header for guest names, and per-event seat columns. Blank/0 = not invited. */
-  sheetNameColumn: "Names",
-  sheetColumns: { nikah: "Nikah", mehndi: "Mehndi", wedding: "Shalima" } as Record<EventId, string>,
+  sheetName: "Invitation",
   /** Google Apps Script web-app URL that records RSVPs (see docs/rsvp-apps-script.gs). */
   rsvpEndpoint: "",
   events: [
@@ -39,6 +39,7 @@ export const invitation = {
       dateLabel: "Thursday, 24 December 2026",
       timeLabel: "11:00 AM",
       venue: "Haiderya Imam Bargah, Gulgasht, Multan",
+      coordinates: { lat: 30.2276418, lng: 71.4731266 },
       dressCode: {
         girls: "Dull pink gharara paired with a short shirt",
         boys: "White kurta shalwar with a waistcoat in light brown, golden or beige shades",
@@ -54,18 +55,20 @@ export const invitation = {
       dateLabel: "Friday, 25 December 2026",
       timeLabel: "6:30 PM",
       venue: "Playground Rehmania Masjid, Y-Block, New Multan, Multan, Pakistan",
+      coordinates: { lat: 30.199433, lng: 71.5137032 },
       dressCode: { girls: "Mukesh work dresses", boys: "White kameez shalwar with a brown shawl" },
       mapsUrl: "https://maps.app.goo.gl/kytW8YfgHQqkkCKV9",
     },
     {
       id: "wedding",
-      name: "Wedding",
+      name: "Wedding (Shalima)",
       urdu: "شادی",
       start: "2026-12-27T13:00:00+05:00",
       durationHours: 4,
       dateLabel: "Sunday, 27 December 2026",
       timeLabel: "1:00 PM",
       venue: "Green Land Farmhouse and Banquet Hall, MPS Road, Dhabdwala, Multan, Pakistan",
+      coordinates: { lat: 30.2489945, lng: 71.5018491 },
       dressCode: { girls: "Maxi dress", boys: "3 piece suit" },
       mapsUrl: "https://maps.app.goo.gl/yLdzQjSowU36X5zq7",
     },

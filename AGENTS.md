@@ -32,5 +32,6 @@ use the editor.
 ## Project rules
 - All invitation content (couple, events, music, sheet, RSVP endpoint) lives in src/config/invitation.ts — why: one place to tweak.
 - Site must stay fully static (only `/` prerendered; guest-link list is `/?links`, client-side data only) — why: deployed to GitHub Pages via .github/workflows/deploy-pages.yml with BASE_PATH.
-- Guest invites come from the public Google Sheet CSV (blank/0 cell = not invited, number = seats); `?events=` overrides — why: per-guest event combinations without a backend.
-- RSVPs post to a Google Apps Script web app (docs/rsvp-apps-script.gs) — why: no server on GitHub Pages.
+- Guest names come only from the public Google Sheet's headerless, single-column `Invitation` worksheet; `?value=1|2|3` selects fixed event groups and `?events=` overrides — why: personal links and event combinations without a backend.
+- Venue coordinates are saved in invitation config and rendered with Leaflet/OpenStreetMap — why: one static, keyless map without geocoding on page views.
+- RSVPs post to a Google Apps Script web app (docs/rsvp-apps-script.gs) targeting the separate response workbook's Name and Number of guests columns — why: no server on GitHub Pages.

@@ -42,6 +42,11 @@ export const invitation = {
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
+  /** Shown in the RSVP section for guests who have questions (Pakistani mobile numbers). */
+  contacts: [
+    { name: "Imran Bin Azhar", phone: "03007485852" },
+    { name: "Syed Azhar Hussain", phone: "03007480778" },
+  ],
   rsvpEndpoint:
     "https://script.google.com/macros/s/AKfycbwSAHXtjAHaLkldw6M2RhCmc1g4t2Qo-UfIfUrytiLgcYr2ATUd1m-o9DDreh3vubHi3g/exec",
   events: [

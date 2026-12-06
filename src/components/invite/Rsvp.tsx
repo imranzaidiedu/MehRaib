@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MessageCircle, Phone } from "lucide-react";
 import { invitation, type EventId, type WeddingEvent } from "@/config/invitation";
 import { celebrate } from "@/lib/confetti";
 import { buildRsvpPayload, type RsvpAnswer } from "@/lib/rsvp";
@@ -46,6 +47,7 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
           Please keep us in your prayers and duas as we begin this new journey together.
         </p>
         <p className="mt-5 font-script text-3xl text-primary">With love, Faiz &amp; Laraib</p>
+        <RsvpContacts />
       </section>
     );
   }
@@ -56,6 +58,7 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
         <p className="font-urdu text-3xl text-secondary" lang="ur">جزاک اللہ خیر</p>
         <h2 className="mt-3 font-script text-5xl leading-tight text-gold">JazakAllah Khair</h2>
         <p className="mt-3 text-lg text-muted-foreground">Your response has been received. We can't wait to celebrate with you.</p>
+        <RsvpContacts />
       </section>
     );
   }
@@ -110,6 +113,49 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
           {status === "sending" ? "Sending…" : "Send RSVP"}
         </button>
       </form>
+      <RsvpContacts />
     </section>
+  );
+}
+
+/** "0300 7485852" for display; "923007485852" for tel: and WhatsApp links. */
+const displayPhone = (phone: string) => phone.replace(/^(\d{4})(\d+)$/, "$1 $2");
+const internationalPhone = (phone: string) => phone.replace(/\D/g, "").replace(/^0/, "92");
+
+function RsvpContacts() {
+  return (
+    <div className="mt-8 w-full border-t border-border pt-6 text-center">
+      <p className="font-royal text-xs uppercase tracking-[0.3em] text-secondary">Have a question?</p>
+      <p className="mt-1 text-sm text-muted-foreground">Call or message us anytime.</p>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        {invitation.contacts.map((contact) => {
+          const number = internationalPhone(contact.phone);
+          return (
+            <li key={contact.phone} className="rounded-xl border border-border bg-background/60 px-4 py-3">
+              <p className="font-display text-lg font-semibold text-primary">{contact.name}</p>
+              <p className="text-base tracking-wider text-foreground">{displayPhone(contact.phone)}</p>
+              <div className="mt-2 flex justify-center gap-2">
+                <a
+                  href={`tel:+${number}`}
+                  aria-label={`Call ${contact.name}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 font-royal text-[11px] font-semibold uppercase tracking-widest text-primary-foreground"
+                >
+                  <Phone className="size-3.5" /> Call
+                </a>
+                <a
+                  href={`https://wa.me/${number}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`WhatsApp ${contact.name}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-secondary px-3 py-1.5 font-royal text-[11px] font-semibold uppercase tracking-widest text-secondary"
+                >
+                  <MessageCircle className="size-3.5" /> WhatsApp
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

@@ -21,6 +21,8 @@ export const invitation = {
   groom: { name: "Faiz Ali Mehdi", parents: "Mr. & Mrs. Syed Azhar Hussain" },
   bride: { name: "Laraib Ali", parents: "Mr. Zahid Ali" },
   hashtag: "#MehRaib",
+  /** Public address of the site; link previews (WhatsApp etc.) need absolute image URLs. */
+  siteUrl: "https://imranzaidiedu.github.io/MehRaib/",
   city: "Multan",
   /** Drop an audio file in /public and point to it (relative to the site root). */
   musicUrl: "music.mp3",

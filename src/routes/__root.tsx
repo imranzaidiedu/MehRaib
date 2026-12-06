@@ -89,8 +89,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "theme-color", content: "#7a2636" },
     ],
     links: [
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico`, sizes: "48x48" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: `${import.meta.env.BASE_URL}icon-32.png` },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: `${import.meta.env.BASE_URL}icon-192.png` },
+      { rel: "apple-touch-icon", sizes: "180x180", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
       {
         rel: "stylesheet",
         href: appCss,

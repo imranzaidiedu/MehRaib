@@ -7,8 +7,8 @@ import { invitation } from "@/config/invitation";
 const previewTitle = "Wedding Invitation of Faiz & Laraib";
 const previewText =
   "Tap to open your invitation to the Nikah, Mehndi and Wedding Ceremony — December 2026, Multan. #MehRaib";
-// Bump ?v= whenever the preview image changes so WhatsApp fetches it again.
-const previewImage = `${invitation.siteUrl}og-image.jpg?v=2`;
+// When the preview image changes, save it under a new name (og-image-v3.jpg, …) so WhatsApp fetches it again.
+const previewImage = `${invitation.siteUrl}og-image-v2.jpg`;
 
 export const Route = createFileRoute("/")({
   head: () => ({

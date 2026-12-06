@@ -15,6 +15,11 @@ export interface WeddingEvent {
   coordinates: { lat: number; lng: number };
   dressCode: { girls: string; boys: string };
   mapsUrl: string;
+  /**
+   * Who is hosting this event, shown at the top of its card as two lines:
+   * the names, then the invitation (plural verb, e.g. "invite", "request").
+   */
+  host: { names: string; invitation: string };
 }
 
 export const invitation = {
@@ -65,6 +70,10 @@ export const invitation = {
         boys: "White kurta shalwar with a waistcoat in light brown, golden or beige shades",
       },
       mapsUrl: "https://maps.app.goo.gl/5uAPzCnhVGeapq7n6",
+      host: {
+        names: "Imran & Masooma",
+        invitation: "cordially invite you to the Nikah",
+      },
     },
     {
       id: "mehndi",
@@ -81,6 +90,10 @@ export const invitation = {
         boys: "White kameez shalwar with a brown shawl",
       },
       mapsUrl: "https://maps.app.goo.gl/kytW8YfgHQqkkCKV9",
+      host: {
+        names: "Zaira, Fizza & Zara",
+        invitation: "warmly invite you to the Mehndi",
+      },
     },
     {
       id: "wedding",
@@ -94,6 +107,12 @@ export const invitation = {
       coordinates: { lat: 30.2489945, lng: 71.5018491 },
       dressCode: { girls: "Maxi dress", boys: "Formal Suit" },
       mapsUrl: "https://maps.app.goo.gl/yLdzQjSowU36X5zq7",
+      host: {
+        // Non-breaking spaces keep "Syed Azhar Hussain" together on narrow screens.
+        names: "Mr. & Mrs. Syed\u00A0Azhar\u00A0Hussain",
+        invitation:
+          "request the pleasure of your company at the Wedding Ceremony",
+      },
     },
   ] satisfies WeddingEvent[],
 };

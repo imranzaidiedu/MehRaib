@@ -474,6 +474,15 @@ function EventCard({ event, index }: { event: WeddingEvent; index: number }) {
         </h3>
       </div>
       <div className="space-y-5 p-6 sm:p-8">
+        <div className="event-host">
+          <p className="font-display text-[1.75rem] font-semibold leading-tight text-balance text-primary sm:text-3xl">
+            {event.host.names}
+          </p>
+          <p className="mx-auto mt-1.5 max-w-xs text-lg italic leading-snug text-balance text-muted-foreground sm:max-w-md">
+            {event.host.invitation}
+          </p>
+          <GoldDivider className="mx-auto mt-4 w-36" />
+        </div>
         <div className="text-center">
           <p className="text-xl font-semibold">{event.dateLabel}</p>
           <p className="text-lg text-secondary">{event.timeLabel}</p>

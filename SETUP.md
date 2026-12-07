@@ -141,6 +141,13 @@ If you edit the script later, use **Deploy → Manage deployments → Edit → N
 A guest link then looks like:
 `https://<you>.github.io/mehraib/?guest=Imran%20Kazmi%20with%20Family&value=2`
 
+### MG copy of the invitation
+The deploy also publishes an identical copy at `https://<you>.github.io/mehraib/MG/`
+(see the "Build the MG copy" step in `.github/workflows/deploy-pages.yml`). It uses the
+same content, guest worksheet and RSVP workbook as the main site. Its guest links look like:
+`https://<you>.github.io/mehraib/MG/?guest=Imran%20Kazmi%20and%20Family&value=2`
+and its `/MG/?links` tool creates links for the copy.
+
 ### Custom domain (optional)
 1. Choose **Settings → Pages → Custom domain** and add the DNS records GitHub shows.
 2. In `.github/workflows/deploy-pages.yml`, change `BASE_PATH: /${{ github.event.repository.name }}/` to `BASE_PATH: /`.

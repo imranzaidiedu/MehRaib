@@ -30,6 +30,10 @@ export const invitation = {
   groom: { name: "Faiz Ali Mehdi", parents: "Mr. & Mrs. Syed Azhar Hussain" },
   bride: { name: "Laraib Ali", parents: "Mr. Zahid Ali" },
   hashtag: "#MehRaib",
+  /** Opening words of the invitation under the couple's welcome (the MG copy also names Shah Sahib). */
+  blessing: __MG_COPY__
+    ? "With the blessings of Allah and Shah Sahib"
+    : "With the blessings of Allah",
   /**
    * Public address of this copy of the site: /MehRaib/ or the /MehRaib/MG/ clone, following
    * BASE_PATH at build time. Link previews (WhatsApp etc.) need absolute URLs.

@@ -363,8 +363,8 @@ function Hero({ name }: { name: string | undefined }) {
           </p>
         )}
         <p className="mx-auto mt-3 max-w-md text-lg leading-relaxed text-muted-foreground">
-          With the blessings of Allah, and together with our families, we
-          joyfully invite you to celebrate the union of
+          {invitation.blessing}, and together with our families, we joyfully
+          invite you to celebrate the union of
         </p>
         <div className="mt-9 space-y-2">
           <h1 className="font-display text-5xl font-semibold leading-tight text-primary sm:text-6xl">

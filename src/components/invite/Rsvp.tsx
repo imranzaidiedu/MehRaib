@@ -118,7 +118,7 @@ export function Rsvp({ events, guestName }: { events: WeddingEvent[]; guestName:
   );
 }
 
-/** "0300 7485852" for display; "923007485852" for tel: and WhatsApp links. */
+/** "0300 7485852" for display (international numbers show as written); "923007485852" for tel: and WhatsApp links. */
 const displayPhone = (phone: string) => phone.replace(/^(\d{4})(\d+)$/, "$1 $2");
 const internationalPhone = (phone: string) => phone.replace(/\D/g, "").replace(/^0/, "92");
 

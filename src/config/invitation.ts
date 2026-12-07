@@ -47,10 +47,15 @@ export const invitation = {
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
-  /** Shown in the RSVP section for guests who have questions (Pakistani mobile numbers). */
+  /**
+   * Shown in the RSVP section for guests who have questions, in this order.
+   * Pakistani numbers can start with 0 (03xx…); other countries need their + code.
+   */
   contacts: [
-    { name: "Imran Bin Azhar", phone: "03007485852" },
     { name: "Syed Azhar Hussain", phone: "03007480778" },
+    { name: "Syed Tammar Hassan", phone: "+968 9613 2307" },
+    { name: "Syed Turab Hassan", phone: "+968 9705 4115" },
+    { name: "Imran Bin Azhar", phone: "03007485852" },
   ],
   rsvpEndpoint:
     "https://script.google.com/macros/s/AKfycbwSAHXtjAHaLkldw6M2RhCmc1g4t2Qo-UfIfUrytiLgcYr2ATUd1m-o9DDreh3vubHi3g/exec",
@@ -91,7 +96,7 @@ export const invitation = {
       },
       mapsUrl: "https://maps.app.goo.gl/kytW8YfgHQqkkCKV9",
       host: {
-        names: "Zaira, Fizza & Zara",
+        names: "Sakina, Zaira, Fizza & Zara",
         invitation: "warmly invite you to the Mehndi",
       },
     },

@@ -146,7 +146,7 @@ The deploy also publishes an identical copy at `https://<you>.github.io/mehraib/
 (see the "Build the MG copy" step in `.github/workflows/deploy-pages.yml`). It uses the
 same content, guest worksheet and RSVP workbook as the main site, except:
 - RSVP contacts: main shows Syed Azhar Hussain and Imran Bin Azhar; MG shows Syed Azhar
-  Hussain, Syed Hassan Mushtaq, Syed Tammar Hassan and Syed Turab Hassan.
+  Hussain, Syed Hassan Mushtaq Zaidi, Syed Tammar Hassan and Syed Turab Hassan.
 - Nikah hosts: MG adds "Tammar & Sakina" above "Imran & Masooma".
 - Opening line: MG reads "With the blessings of Allah and Shah Sahib, …".
 

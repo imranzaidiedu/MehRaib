@@ -67,7 +67,7 @@ export const invitation = {
     // Each copy lists its own contacts after Syed Azhar Hussain; the other copy's are left out entirely.
     ...(__MG_COPY__
       ? [
-          { name: "Syed Hassan Mushtaq", phone: "+968 9506 0754" },
+          { name: "Syed Hassan Mushtaq Zaidi", phone: "+968 9506 0754" },
           { name: "Syed Tammar Hassan", phone: "+968 9613 2307" },
           { name: "Syed Turab Hassan", phone: "+968 9705 4115" },
         ]

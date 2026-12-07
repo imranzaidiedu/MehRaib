@@ -20,10 +20,10 @@ export interface WeddingEvent {
   dressCode: { girls: string; boys: string };
   mapsUrl: string;
   /**
-   * Who is hosting this event, shown at the top of its card as two lines:
-   * the names, then the invitation (plural verb, e.g. "invite", "request").
+   * Who is hosting this event, shown at the top of its card: the names (one line each
+   * when given as a list), then the invitation (plural verb, e.g. "invite", "request").
    */
-  host: { names: string; invitation: string };
+  host: { names: string | string[]; invitation: string };
 }
 
 export const invitation = {
@@ -60,14 +60,14 @@ export const invitation = {
    */
   contacts: [
     { name: "Syed Azhar Hussain", phone: "03007480778" },
-    // Shown only on the /MG/ copy of the site; left out of the main site entirely.
+    // Each copy lists its own contacts after Syed Azhar Hussain; the other copy's are left out entirely.
     ...(__MG_COPY__
       ? [
+          { name: "Syed Hassan Mushtaq", phone: "+968 9506 0754" },
           { name: "Syed Tammar Hassan", phone: "+968 9613 2307" },
           { name: "Syed Turab Hassan", phone: "+968 9705 4115" },
         ]
-      : []),
-    { name: "Imran Bin Azhar", phone: "03007485852" },
+      : [{ name: "Imran Bin Azhar", phone: "03007485852" }]),
   ],
   rsvpEndpoint:
     "https://script.google.com/macros/s/AKfycbwSAHXtjAHaLkldw6M2RhCmc1g4t2Qo-UfIfUrytiLgcYr2ATUd1m-o9DDreh3vubHi3g/exec",
@@ -88,7 +88,10 @@ export const invitation = {
       },
       mapsUrl: "https://maps.app.goo.gl/5uAPzCnhVGeapq7n6",
       host: {
-        names: "Imran & Masooma",
+        // The MG copy adds Tammar & Sakina on the line above.
+        names: __MG_COPY__
+          ? ["Tammar & Sakina", "Imran & Masooma"]
+          : "Imran & Masooma",
         invitation: "cordially invite you to the Nikah",
       },
     },

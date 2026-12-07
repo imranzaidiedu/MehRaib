@@ -144,9 +144,12 @@ A guest link then looks like:
 ### MG copy of the invitation
 The deploy also publishes an identical copy at `https://<you>.github.io/mehraib/MG/`
 (see the "Build the MG copy" step in `.github/workflows/deploy-pages.yml`). It uses the
-same content, guest worksheet and RSVP workbook as the main site, with one difference:
-the two Oman RSVP contacts (Syed Tammar Hassan and Syed Turab Hassan) appear only on the
-MG copy. In `src/config/invitation.ts`, anything inside `__MG_COPY__ ? … : …` is MG-only.
+same content, guest worksheet and RSVP workbook as the main site, except:
+- RSVP contacts: main shows Syed Azhar Hussain and Imran Bin Azhar; MG shows Syed Azhar
+  Hussain, Syed Hassan Mushtaq, Syed Tammar Hassan and Syed Turab Hassan.
+- Nikah hosts: MG adds "Tammar & Sakina" above "Imran & Masooma".
+
+In `src/config/invitation.ts`, `__MG_COPY__ ? <MG version> : <main version>` marks what differs.
 Its guest links look like:
 `https://<you>.github.io/mehraib/MG/?guest=Imran%20Kazmi%20and%20Family&value=2`
 and its `/MG/?links` tool creates links for the copy.

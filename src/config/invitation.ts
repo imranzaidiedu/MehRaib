@@ -1,4 +1,8 @@
 // Edit everything about the invitation here.
+
+/** True for the /MG/ copy of the site; use it for the few things that differ between copies. */
+export const isMgCopy: boolean = __MG_COPY__;
+
 export type EventId = "nikah" | "mehndi" | "wedding";
 
 export interface WeddingEvent {
@@ -56,8 +60,13 @@ export const invitation = {
    */
   contacts: [
     { name: "Syed Azhar Hussain", phone: "03007480778" },
-    { name: "Syed Tammar Hassan", phone: "+968 9613 2307" },
-    { name: "Syed Turab Hassan", phone: "+968 9705 4115" },
+    // Shown only on the /MG/ copy of the site; left out of the main site entirely.
+    ...(__MG_COPY__
+      ? [
+          { name: "Syed Tammar Hassan", phone: "+968 9613 2307" },
+          { name: "Syed Turab Hassan", phone: "+968 9705 4115" },
+        ]
+      : []),
     { name: "Imran Bin Azhar", phone: "03007485852" },
   ],
   rsvpEndpoint:

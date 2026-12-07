@@ -4,6 +4,7 @@ import path from "node:path";
 
 export default defineConfig({
   plugins: [react()],
+  define: { __MG_COPY__: "false" },
   test: {
     environment: "jsdom",
     globals: true,

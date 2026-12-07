@@ -37,6 +37,17 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
         run: bun run build
 
+      # An identical copy of the invitation served at https://<user>.github.io/<repo>/MG/
+      # It is built from the same code with its own base path, then placed inside the main site.
+      - name: Build the MG copy
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/MG/
+        run: |
+          mv .output/public "$RUNNER_TEMP/site"
+          bun run build
+          mv .output/public "$RUNNER_TEMP/site/MG"
+          mv "$RUNNER_TEMP/site" .output/public
+
       - uses: actions/configure-pages@v5
 
       - name: Upload site
